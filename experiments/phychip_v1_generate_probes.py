@@ -34,7 +34,7 @@ TASK_IDS = [
     "tier0-cs-stage-l2-v01",
     "tier0-diff-pair-l2-v01",
 ]
-DEFAULT_OUTPUT_ROOT = Path("experiments/generated_probes/phychip_v1")
+DEFAULT_OUTPUT_ROOT = Path("runs/generated_probes/phychip_v1")
 MIN_PER_CLASS = 3
 
 TOOLBOX_DOC = """Available measurement-only toolbox:

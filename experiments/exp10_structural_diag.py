@@ -350,11 +350,20 @@ def format_report(defects, path=None):
 if __name__ == "__main__":
     args = sys.argv[1:]
     if args and args[0] == "--batch":
+        if len(args) != 2:
+            raise SystemExit(
+                "usage: python experiments/exp10_structural_diag.py "
+                "--batch 'PATH_PATTERN'"
+            )
         pattern = args[1]
         for p in sorted(glob.glob(pattern)):
             ds = diagnose(p)
             kinds = ",".join(d["kind"] for d in ds) or "(clean)"
             print(f"{p}\t{len(ds)}\t{kinds}")
     else:
-        p = args[0] if args else "gpt-5.4-mini_retry_5/p17/2/p17_2_0_netlist.sp"
+        if len(args) != 1:
+            raise SystemExit(
+                "usage: python experiments/exp10_structural_diag.py CANDIDATE.sp"
+            )
+        p = args[0]
         print(format_report(diagnose(p), p))

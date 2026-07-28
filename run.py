@@ -31,35 +31,26 @@ parser.add_argument("--no_chain", action="store_true", default=False)
 parser.add_argument("--retrieval", action="store_true", default=False)
 parser.add_argument("--port", type=int, default=5000)
 parser.add_argument("--no_vlm", action="store_true")
-parser.add_argument("--api_key", type=str, default=None, help="API key (or set OPENAI_API_KEY)")
 parser.add_argument("--base_url", type=str, default=None, help="API base URL (or set OPENAI_BASE_URL)")
 parser.add_argument("--output_suffix", type=str, default="",
                     help="Append a custom suffix to the output directory name so reruns do not overwrite prior artifacts.")
-# --- 实验开关（默认关 = baseline 行为不变；输出落到独立目录后缀，见下方 model_dir）---
-parser.add_argument("--exp3_routing", action="store_true", default=False,
-                    help="exp3: 失败错误分流（语法/运行时错 vs 行为错），逻辑见 experiments/exp3_error_routing.py")
-parser.add_argument("--minimal_scaffold", action="store_true", default=False,
-                    help="L0 极简脚手架对照臂（仅 complex 任务）：砍掉所有失败反馈中介，原始输出+图直喂主模型。逻辑见 experiments/exp_minimal_scaffold.py")
-parser.add_argument("--exp4_cot", action="store_true", default=False,
-                    help="exp4: 把 behavioral 失败的 VLM 步从『代码盲+只描述』升级为『代码可见+CoT 诊断』（同模型同位置，唯一变量=诊断 prompt）。逻辑见 experiments/exp4_cot.py")
-parser.add_argument("--exp4_op_cot", action="store_true", default=False,
-                    help="exp4 推广到 basic 任务：把 check_netlist 的『模板化工作点警告』升级为『代码可见+工作点文本 CoT 诊断』（无需图）。逻辑见 experiments/exp4_cot.py")
-parser.add_argument("--exp6", action="store_true", default=False,
-                    help="exp6 假设模型(predict-verify)：生成前让模型预测每器件工作区，op-point 失败时把模板警告换成『预测vs实测 reconcile + DKI + plan-anchor』。仅 basic 任务，成功判据沿用 check_function。逻辑见 experiments/exp6.py")
-parser.add_argument("--exp6_no_dki", action="store_true", default=False,
-                    help="exp6 消融：关掉 DKI 偏置 playbook（只给预测vs实测，不给领域知识），用于隔离 reconcile 本身 vs 领域知识的贡献。")
-parser.add_argument("--exp6_fb_only", action="store_true", default=False,
-                    help="exp6 消融：去掉 hook①（不强制生成前出假设），只保留 hook④ 的『实测工作点表 + DKI』反馈。= exp6 减去 hook①，用于隔离『塌缩式强制自我预测』的代价（对照 baseline / 完整 exp6）。逻辑见 experiments/exp6.py")
-parser.add_argument("--exp10_route", action="store_true", default=False,
-                    help="exp10: 失败后先做冻结拓扑数值修复/分流。A 直接落地数值修复；A_proxy_only 走轻结构改；B 走重结构改。默认关闭，不改变 baseline。")
+parser.add_argument(
+    "--analogtriage",
+    "--exp10_route",
+    dest="exp10_route",
+    action="store_true",
+    default=False,
+    help=(
+        "Enable AnalogTriage failure routing and bounded numerical repair. "
+        "--exp10_route is retained as a compatibility alias for archived commands."
+    ),
+)
 parser.add_argument("--cx_structured_fusion", action="store_true", default=False,
                     help="Complex-B structured fusion: VLM must cite exp10 transient facts and propose a concrete, verifiable structural edit. Requires --exp10_route and VLM enabled.")
 parser.add_argument("--cx_route_payload_all_errors", action="store_true", default=False,
                     help="Complex-B treatment audit: append the raw route payload after either execution_error or simulation_error. Requires --exp10_route.")
 parser.add_argument("--cx_raw_transient_payload", action="store_true", default=False,
                     help="Complex Path-B workflow: replace checker-derived scalar facts with bounded raw transient traces refreshed after each failed retry candidate. Requires --no_vlm and --exp10_route.")
-parser.add_argument("--cx_human_payload", default=None,
-                    help="Completed human-oracle JSON for this frozen Complex-B case. Requires --no_vlm, --exp10_route, and --cx_route_payload_all_errors.")
 parser.add_argument("--seed_round0_answer", default=None,
                     help="exp10 同起点对照:用指定文件(存好的 output.txt/答案)当 round0,跳过 LLM 初次生成 → vanilla/routed 从同一失败候选分叉。默认关。")
 parser.add_argument("--run_tag", default="",
@@ -80,13 +71,7 @@ if args.cx_raw_transient_payload and (
     parser.error(
         "--cx_raw_transient_payload requires --no_vlm and --exp10_route"
     )
-if args.cx_human_payload and (
-        not args.no_vlm or not args.exp10_route or not args.cx_route_payload_all_errors):
-    parser.error(
-        "--cx_human_payload requires --no_vlm, --exp10_route, and "
-        "--cx_route_payload_all_errors"
-    )
-args.api_key = args.api_key or os.environ.get("OPENAI_API_KEY", "")
+args.api_key = os.environ.get("OPENAI_API_KEY", "")
 args.base_url = args.base_url or os.environ.get("OPENAI_BASE_URL")
 
 if "gpt-5" in args.model:
@@ -911,15 +896,6 @@ def work(task, input, output, task_id, it, background, task_type, flog = None,
 
     global generator
 
-    # --- L0 极简脚手架对照臂（实验，flag 门控 + 惰性 import；关时 baseline 零影响，删文件也不影响）---
-    if args.minimal_scaffold and task_type in complex_task_type:
-        from experiments import exp_minimal_scaffold
-        return exp_minimal_scaffold.minimal_work(
-            task=task, input=input, output=output, task_id=task_id, it=it,
-            task_type=task_type, normal_vout=normal_vout, testbench=testbench,
-            client=client, args=args, run_code=run_code, extract_code=extract_code,
-            encode_image=encode_image)
-
     total_tokens = 0
     total_prompt_tokens = 0
     total_completion_tokens = 0
@@ -975,11 +951,6 @@ def work(task, input, output, task_id, it, background, task_type, flog = None,
         prompt = prompt.replace('[OUTPUT]', output)
         if task_type == "Oscillator":
             prompt += bias_usage
-
-    # --- exp6 假设模型钩子①：生成前加 DESIGN HYPOTHESIS（仅 basic 任务，flag 门控 + 惰性 import）---
-    if args.exp6 and task_type not in complex_task_type:
-        from experiments import exp6
-        prompt += exp6.hypothesis_block()
 
     prompt_vlm_template = open("vlm_debug_prompt.md", 'r').read()
 
@@ -1046,11 +1017,15 @@ def work(task, input, output, task_id, it, background, task_type, flog = None,
         print(f"===================================\n")
 
     if "gpt-3" in args.model:
-        model_dir = 'gpt3p5'
+        model_dir = os.path.join("runs", "native", "gpt3p5")
     elif "deepseek-chat" in args.model:
-        model_dir = "deepseek-v3"
+        model_dir = os.path.join("runs", "native", "deepseek-v3")
     else:
-        model_dir = str(args.model).replace(":", "-").replace("/", "-")
+        model_dir = os.path.join(
+            "runs",
+            "native",
+            str(args.model).replace(":", "-").replace("/", "-"),
+        )
     
     if args.ngspice:
         model_dir += '_ngspice'
@@ -1071,34 +1046,12 @@ def work(task, input, output, task_id, it, background, task_type, flog = None,
     if args.no_tool:
         model_dir += "_no_tool"
 
-    if args.exp3_routing:
-        model_dir += "_exp3"
-
-    if args.exp4_cot:
-        model_dir += "_exp4cot"
-
-    if args.exp4_op_cot:
-        model_dir += "_exp4op"
-
-    if args.exp6:
-        model_dir += "_exp6" + ("_nodki" if args.exp6_no_dki else "")
-    if args.exp6_fb_only:
-        model_dir += "_exp6_fbonly"
     if args.run_tag:
         model_dir += args.run_tag
     if args.output_suffix:
         model_dir += f"_{args.output_suffix}"
 
-    if not os.path.exists(model_dir):
-        try:
-            os.mkdir(model_dir)
-        except:
-            pass
-    if not os.path.exists('{}/p{}'.format(model_dir, task_id)):
-        try:
-            os.mkdir('{}/p{}'.format(model_dir, task_id))
-        except:
-            pass
+    os.makedirs('{}/p{}'.format(model_dir, task_id), exist_ok=True)
 
     empty_code_error, raw_code = extract_code(answer)
     operating_point_path = "{}/p{}/{}/p{}_{}_{}_op.txt".format(model_dir, task_id, it, task_id, it, 0)
@@ -1514,15 +1467,6 @@ def work(task, input, output, task_id, it, background, task_type, flog = None,
                         "transient traces provided in the conversation."
                     )
                 figure_path = "{}/p{}/{}/p{}_{}_{}_figure.png".format(model_dir, task_id, it, task_id, it, code_id)
-                # --- exp3 错误分流钩子（step2：仅分类+记录，不改 baseline 行为；step3 再接修复逻辑）---
-                if args.exp3_routing:
-                    from experiments import exp3_error_routing
-                    exp3_error_routing.on_execution_error(
-                        it_dir="{}/p{}/{}".format(model_dir, task_id, it),
-                        code_id=code_id,
-                        figure_path=figure_path,
-                        execution_error_info=execution_error_info,
-                    )
                 # A route-once structured run has a fresh deterministic payload only on
                 # the routed retry.  Its facts and diagnosis remain in message history;
                 # do not require a second payload on later retries after the router is
@@ -1550,10 +1494,6 @@ def work(task, input, output, task_id, it, background, task_type, flog = None,
                         from experiments import exp10_structured_fusion
                         prompt_vlm = exp10_structured_fusion.build_prompt(
                             task, normal_vout, testbench, raw_code, _fusion_route.prompt)
-                    elif args.exp4_cot:
-                        # exp4: 代码可见 + CoT 诊断（喂候选电路 raw_code，解禁推理）；同模型同位置，仅换 prompt
-                        from experiments import exp4_cot
-                        prompt_vlm = exp4_cot.build_prompt(task, normal_vout, testbench, raw_code)
                     else:
                         prompt_vlm = prompt_vlm_template
                         prompt_vlm = prompt_vlm.replace("[TASK]", task)
@@ -1607,7 +1547,7 @@ def work(task, input, output, task_id, it, background, task_type, flog = None,
                     if args.cx_structured_fusion:
                         _vlm_label = "Structured Multimodal Diagnosis"
                     else:
-                        _vlm_label = "Diagnosis" if args.exp4_cot else "Waveform Analysis"
+                        _vlm_label = "Waveform Analysis"
                     execution_error_info += "\n\n{}:\n".format(_vlm_label) + answer_vlm
                 
                 new_prompt += "\n" + prompt_exe_error.replace("[ERROR]", execution_error_info)
@@ -1626,12 +1566,6 @@ def work(task, input, output, task_id, it, background, task_type, flog = None,
                     # model (retries crash / thrash). The exp10 prompt already carries the op-point
                     # localization, so it subsumes the warning.
                     new_prompt += route_decision.prompt + "\n\n"
-                # --- exp6 钩子②：op-point 失败时，把模板化 warning 换成『预测vs实测 reconcile + DKI + plan-anchor』---
-                elif args.exp6 or args.exp6_fb_only:
-                    from experiments import exp6
-                    recon = exp6.build_reconcile(answer, netlist_path, operating_point_path,
-                                                 dki=not args.exp6_no_dki)
-                    new_prompt += recon if recon else warning_message
                 else:
                     warning_lines = warning_message.splitlines()
                     if len(warning_lines) > 15:
@@ -1658,10 +1592,8 @@ def work(task, input, output, task_id, it, background, task_type, flog = None,
         if _cx_fresh_raw_prompt and _cx_fresh_raw_prompt not in new_prompt:
             new_prompt += "\n" + _cx_fresh_raw_prompt + "\n"
 
-        # New, isolated Complex-B upper-bound arms close the old treatment hole:
-        # raw deterministic route facts are appended after either runner error
-        # branch.  The numeric-only control uses the same flag, so the human arm
-        # differs only by the pre-frozen human payload.
+        # Append raw deterministic route facts after either complex runner-error
+        # branch when the corresponding boundary ablation is enabled.
         if task_type in complex_task_type and args.cx_route_payload_all_errors:
             _forced_cx_route = locals().get("route_decision_cx")
             if (
@@ -1680,25 +1612,6 @@ def work(task, input, output, task_id, it, background, task_type, flog = None,
                         "w",
                 ) as _cx_marker:
                     _cx_marker.write("label=B\n")
-
-                if args.cx_human_payload:
-                    from experiments import complex_human_oracle
-                    _human_text, _human_sha = complex_human_oracle.load_and_format(
-                        args.cx_human_payload, task_id, it
-                    )
-                    new_prompt += "\n" + _human_text + "\n"
-                    with open(
-                            os.path.join(
-                                _cx_treatment_dir,
-                                "cx_human_payload_{}.txt".format(code_id),
-                            ),
-                            "w",
-                    ) as _human_marker:
-                        _human_marker.write(
-                            "annotation_sha256={}\nannotation_path={}\n\n{}".format(
-                                _human_sha, args.cx_human_payload, _human_text
-                            )
-                        )
 
         # Persist the subprocess outcome separately from the legacy feedback
         # markers.  In particular, checker exit 2 is a functional FAIL, while

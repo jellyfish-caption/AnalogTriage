@@ -37,10 +37,10 @@ from experiments import phychip_v1_adapter as adapter
 from experiments.phychip_v1_round0 import adapted_prompt, extract_candidate
 
 DEFAULT_SOURCE = Path(
-    "experiments/phychip_v1_runs/round0_n20_gpt-5.4-mini_99063/summary.json"
+    "runs/round0/summary.json"
 )
 DEFAULT_QUALIFICATION = Path(
-    "experiments/phychip_v1_runs/qualification_20260717_v2/summary.json"
+    "runs/qualification/summary.json"
 )
 TASK_IDS = list(adapter.TASKS)
 ARMS = ("analogpro", "routing_probe")

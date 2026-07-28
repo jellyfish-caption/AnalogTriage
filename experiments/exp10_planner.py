@@ -1,19 +1,10 @@
-"""exp10 structural planner — function-level causal reasoning for the A_proxy silent zone.
+"""Measured-fact planner used by the reported p17 boundary ablation.
 
-定位(L10e 轨迹数据钉死的靶):A_proxy = "可偏置但功能错" = 最后一公里静默区。
-此处 op-point 无 stuck 可报、连通 clean、53% 的 unrecovered 轨迹在此死亡;
-raw 探针提示(L10f)有正信号但 HIGH_VARIATION 类仍 2/12。planner 是这一层的
-reasoning 升级:吃实测(探针功能测量 + op-point 器件态),产出
+The planner receives generated-probe measurements and device operating-point
+facts. It returns a causal diagnosis, a concrete edit, and a falsifiable
+prediction for the coding agent. It does not generate circuit code.
 
-  ① CAUSE   为什么功能失败(每句必须引用实测数)   —— 防幻觉:只许谈测到的量
-  ② EDIT    最小定向结构修改(点名器件/节点)
-  ③ PREDICTION 改后测量应变成什么(数值,可证伪)   —— harness 可验证,对不上即打回
-
-与已死的 exp6 hook① 的本质区别:那是生成前凭空承诺(无 grounding、无校验);
-这是对死亡现场实测做因果推理,且预测立即可被仿真检验。
-
-planner 与主 LLM 分工:planner 只做诊断推理(不写代码),其输出拼进 retry prompt
-喂主 LLM 重写。模型可用 EXP10_PLANNER_MODEL 覆盖(默认同主模型)。
+The historical ``exp10`` filename is retained for import compatibility.
 """
 from __future__ import annotations
 

@@ -31,6 +31,9 @@ from experiments import phychip_v1_transfer as base
 EXPECTED_SAMPLES_PER_TASK = 20
 EXPECTED_TASKS = 15
 EXPECTED_UNITS = EXPECTED_SAMPLES_PER_TASK * EXPECTED_TASKS
+CAMPAIGN_ID = "phychip-v1-expanded15-paired-transfer-gpt54mini-v1"
+DEFAULT_SOURCE = Path("runs/round0/summary.json")
+DEFAULT_QUALIFICATION = Path("runs/qualification/summary.json")
 ORIGINAL_METRIC_LOSS = base.metric_loss
 ORIGINAL_PARSE_MEASUREMENTS = base.parse_measurements
 ORIGINAL_NUMERIC_PARAMETERS = base.numeric_parameters
@@ -351,7 +354,7 @@ def summarize(records, expected):
 def write_json(path: Path, payload: Any) -> None:
     if isinstance(payload, dict) and payload.get("campaign_id") == "phychip-v1-paired-transfer-gpt54mini-v1":
         payload = dict(payload)
-        payload["campaign_id"] = "phychip-v1-expanded15-paired-transfer-gpt54mini-v1"
+        payload["campaign_id"] = CAMPAIGN_ID
         payload["qualified_task_count"] = EXPECTED_TASKS
         payload["paired_candidate_units"] = EXPECTED_UNITS
     ORIGINAL_WRITE_JSON(path, payload)
@@ -415,8 +418,8 @@ def run(args: Any) -> None:
     )
     if not qualification_green:
         raise RuntimeError("expanded adapter qualification is not green")
-    if set(qualified_task_ids) != set(expanded.TASKS):
-        raise RuntimeError("expanded qualification task set mismatch")
+    if not set(expanded.TASKS).issubset(set(qualified_task_ids)):
+        raise RuntimeError("requested transfer task scope is not fully qualified")
     source, trials = load_and_verify_source(source_path)
     rows = adapter.load_rows(
         args.dataset if args.dataset.is_absolute() else PROJECT_ROOT / args.dataset
@@ -502,7 +505,7 @@ def run(args: Any) -> None:
                 }
                 routing_text = None
                 if args.arm == "routing_probe":
-                    search = parameter_search(
+                    search = base.parameter_search(
                         task_id=task_id,
                         row=rows[task_id],
                         candidate=current_candidate,
@@ -700,8 +703,8 @@ def main() -> None:
     round0_base.adapter = expanded_round0.AdapterFacade
     round0_base.INTERFACE_NOTES.update(expanded_round0.INTERFACE_NOTES)
     base.TASK_IDS = list(expanded.TASKS)
-    base.DEFAULT_SOURCE = Path("runs/round0/summary.json")
-    base.DEFAULT_QUALIFICATION = Path("runs/qualification/summary.json")
+    base.DEFAULT_SOURCE = DEFAULT_SOURCE
+    base.DEFAULT_QUALIFICATION = DEFAULT_QUALIFICATION
     base.parse_measurements = parse_measurements
     base.metric_loss = metric_loss
     base.numeric_parameters = numeric_parameters

@@ -1,18 +1,13 @@
-"""exp10 prevalence: 对失败电路做 A/B 分类，并补齐 Tier-2 真功能验证。
+"""Native checker replay and task-family helpers used by AnalogTriage.
 
-A 判据：Tier-1(op-point penalty≈0) + Tier-2(对应 task 的 problem_check 通过)
-B 判据：Tier-1 在预算内找不到可行解
-
-用法示例：
-  python experiments/exp10_prevalence.py "gpt-5.4-mini_retry_5/p2/*/p2_*_0_netlist.sp" 20
-  python experiments/exp10_prevalence.py "gpt-5.4-mini_retry_5/p18/*/p18_*_0_netlist.sp" 20
+The historical ``exp10`` filename is retained for import compatibility. This
+module is part of the released routing implementation, not a separate reported
+experiment.
 """
-import glob
 import os
 import re
 import subprocess
 import sys
-from collections import Counter
 
 try:
     from experiments import exp10_solve as S
@@ -289,34 +284,3 @@ def classify(sp):
     # 有 checker 却崩溃(rc=1/超时): 绝不伪造功能失败判决。单独标注 oracle_crash,
     # 上游(exp10_route)对未知 label 不产 retry 提示 → 回落 baseline,不做破坏性改结构。
     return "oracle_crash", sol, task_id
-
-
-def main():
-    pat = sys.argv[1] if len(sys.argv) > 1 else "gpt-5.4-mini_retry_5/p2/*/p2_*_0_netlist.sp"
-    limit = int(sys.argv[2]) if len(sys.argv) > 2 else 20
-    sps = sorted(glob.glob(pat))[:limit]
-
-    c = Counter()
-    print(f"# prevalence on {len(sps)} circuits ({pat})", flush=True)
-    print("", flush=True)
-    for sp in sps:
-        try:
-            cls, _sol, task_id = classify(sp)
-        except Exception as e:
-            cls, task_id = f"err:{type(e).__name__}", _task_id_from_path(sp)
-        c[cls] += 1
-        print(f"  {cls:<14} p{task_id if task_id is not None else '?':<2} {sp}", flush=True)
-
-    print("", flush=True)
-    print(f"# 汇总: {dict(c)}", flush=True)
-    print(
-        "# A(参数瓶颈,过真Tier-2)={}  B(无可行解/结构)={}  A_proxy_only(代理过,真Tier-2挂)={}  "
-        "A_tier2_na(无对应checker)={}  oracle_crash(checker崩溃,未裁决)={}  noparse={}".format(
-            c["A"], c["B"], c["A_proxy_only"], c["A_tier2_na"], c["oracle_crash"], c["noparse"]
-        ),
-        flush=True
-    )
-
-
-if __name__ == "__main__":
-    main()

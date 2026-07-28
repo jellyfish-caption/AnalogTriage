@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "scientific_role": "Validation-only scope for checker-to-probe compilation",
+  "formal_population_excluded": true,
+  "task_ids": [
+    "tier0-current-mirror-l2-v01",
+    "tier0-cs-stage-l2-v01",
+    "tier0-diff-pair-l2-v01"
+  ],
+  "selection_rule": "Use the three strict transistor-level PhyChip tasks evaluated with the device-level routing path.",
+  "minimum_class_gate": {
+    "PASS": 3,
+    "FAIL": 3,
+    "ERROR": 0
+  }
+}

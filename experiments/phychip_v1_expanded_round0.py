@@ -18,6 +18,10 @@ from experiments import phychip_v1_expanded_adapter as expanded
 from experiments import phychip_v1_round0 as base
 
 
+DEFAULT_QUALIFICATION = Path("runs/qualification/summary.json")
+DEFAULT_OUTPUT_ROOT = Path("runs/round0")
+
+
 INTERFACE_NOTES = {
     "tier0-diff-pair-l2-v01": (
         "The evaluator supplies vp/vn stimuli, the 1.8 V rail, external vbias, "
@@ -102,8 +106,8 @@ def validate_preconditions(dataset: Path, qualification: Path):
         for item in payload["tasks"]
         if item.get("status") == "EXCLUDED_PERMISSIVE_CHECKER"
     }
-    if qualified_ids != set(expanded.TASKS):
-        raise RuntimeError("expanded qualification/task contract mismatch")
+    if not set(expanded.TASKS).issubset(qualified_ids):
+        raise RuntimeError("requested task scope is not fully qualified")
     if excluded_ids != set(expanded.EXCLUDED_CHECKERS):
         raise RuntimeError("expanded permissive-checker exclusion mismatch")
     if qualified_ids | excluded_ids != set(ordered_l2l3):
@@ -115,8 +119,8 @@ def main() -> None:
     base.adapter = AdapterFacade
     base.INTERFACE_NOTES.update(INTERFACE_NOTES)
     base.validate_preconditions = validate_preconditions
-    base.DEFAULT_QUALIFICATION = Path("runs/qualification/summary.json")
-    base.DEFAULT_OUTPUT_ROOT = Path("runs/round0")
+    base.DEFAULT_QUALIFICATION = DEFAULT_QUALIFICATION
+    base.DEFAULT_OUTPUT_ROOT = DEFAULT_OUTPUT_ROOT
     base.main()
 
 

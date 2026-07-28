@@ -29,9 +29,9 @@ from experiments import phychip_v1_adapter as adapter
 
 
 DEFAULT_QUALIFICATION = Path(
-    "experiments/phychip_v1_runs/qualification_20260717_v2/summary.json"
+    "runs/qualification/summary.json"
 )
-DEFAULT_OUTPUT_ROOT = Path("experiments/phychip_v1_runs/round0_pilot")
+DEFAULT_OUTPUT_ROOT = Path("runs/round0")
 
 INTERFACE_NOTES = {
     "tier0-current-mirror-l2-v01": (

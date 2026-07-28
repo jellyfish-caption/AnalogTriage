@@ -9,9 +9,11 @@ experiment outputs are not.
 ## Contents
 
 - `run.py`: the native AnalogCoder-Pro workflow with the AnalogTriage routing
-  path enabled by `--exp10_route`.
+  path enabled by `--analogtriage`.
 - `experiments/`: routing, bounded numerical repair, topology-repair prompts,
   ProbGen probes, PhyChip adapters, and unit tests.
+- `experiments/README.md`: a reviewer-facing map from implementation files to
+  the method and reported boundary ablations.
 - `problem_set.tsv`, `problem_check/`, and `sample_design/`: native task
   descriptions, checkers, and reference examples.
 - `external/phy-chip-bench/v1/`: the pinned public PhyChip-v1 snapshot used by
@@ -41,9 +43,20 @@ provider rerun requires an API credential and incurs external cost; see
 ## Credentials and generated outputs
 
 No credential is included. Set `OPENAI_API_KEY` and, if needed,
-`OPENAI_BASE_URL` in the process environment. Do not commit a `.env` file or
-pass a real key on the command line. New candidates, simulator traces, and run
-summaries are written under `runs/`, which is ignored by Git.
+`OPENAI_BASE_URL` in the process environment. The release has no command-line
+API-key option. Do not commit a `.env` file. New candidates, simulator traces,
+and run summaries are written under `runs/`, which is ignored by Git.
+
+## Release scope
+
+The repository retains only the final method, the boundary ablations reported
+in the paper, and validation builders. Early `exp3`, `exp4`, and `exp6`
+branches and cohort-specific runners were removed because they are neither
+part of the final method nor runnable without historical private outputs.
+
+Some method files retain the prefix `exp10_`. This is a historical internal
+tag, not an additional experiment. The mapping is documented in
+`experiments/README.md`.
 
 This review snapshot does not grant a redistribution license. A public release
 license will be selected separately from the double-blind submission.

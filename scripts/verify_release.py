@@ -116,9 +116,10 @@ def check_code_and_benchmark() -> None:
         "problem_set.tsv",
         "experiments/exp10_route.py",
         "experiments/exp10_solve.py",
+        "experiments/build_phychip_v1_probgen_validation.py",
         "experiments/phychip_v1_expanded_adapter.py",
-        "experiments/phychip_v1_expanded_round0.py",
-        "experiments/phychip_v1_expanded_transfer.py",
+        "experiments/phychip_v1_checker_aligned_round0.py",
+        "experiments/phychip_v1_checker_aligned_transfer.py",
         "experiments/phychip_v1_probe_toolbox.py",
         "external/phy-chip-bench/v1/bench_v1.jsonl",
     )
@@ -144,6 +145,14 @@ def check_code_and_benchmark() -> None:
     probe_root = ROOT / "experiments/generated_probes/phychip_v1"
     frozen = sorted(probe_root.glob("*_probe_gen.py.FROZEN"))
     require(len(frozen) == 3, f"unexpected frozen PhyChip probe count: {len(frozen)}")
+
+    qualification = probe_root / "structural_diag_qualification.json"
+    qualification_marker = Path(str(qualification) + ".QUALIFIED")
+    marker_payload = json.loads(qualification_marker.read_text(encoding="utf-8"))
+    require(
+        marker_payload.get("summary_sha256") == sha256(qualification),
+        "structural-diagnosis qualification hash mismatch",
+    )
 
 
 def check_manifest() -> None:

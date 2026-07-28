@@ -185,7 +185,9 @@ def solve(sp_path, budget=400, seed=0, workers=1):
     return ckt, names, obj.decode(res.x), res.fun
 
 if __name__ == "__main__":
-    sp = sys.argv[1] if len(sys.argv) > 1 else "gpt-5.4-mini_retry_5/p2/0/p2_0_0_netlist.sp"
+    if len(sys.argv) != 2:
+        raise SystemExit("usage: python experiments/exp10_solve.py CANDIDATE.sp")
+    sp = sys.argv[1]
     ckt = parse_sp(sp)
     tcount = {t: sum(1 for m in ckt["mos"] if ckt["models"].get(m["model"],{}).get("type")==t) for t in ("nmos","pmos")}
     print(f"# {sp}")

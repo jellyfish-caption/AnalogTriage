@@ -30,7 +30,7 @@ from typing import Any
 
 
 DEFAULT_DATASET = Path("external/phy-chip-bench/v1/bench_v1.jsonl")
-DEFAULT_ARTIFACT_ROOT = Path("experiments/phychip_v1_runs/qualification")
+DEFAULT_ARTIFACT_ROOT = Path("runs/qualification")
 EXPECTED_PHYCHIP_COMMIT = "91e086fb5d32a3dbecdbd4e8530dc4ec96d05ef7"
 
 

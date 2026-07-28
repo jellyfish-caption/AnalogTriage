@@ -654,6 +654,6 @@
       "validation_records": 31
     }
   },
-  "validation_summary": "experiments\\phychip_v1_runs\\full_routing_validation_analog3_20260721_99408\\summary.json",
+  "validation_summary": "validation_only\\phychip\\summary.json",
   "validation_summary_sha256": "8b5a92991e9776bb083b613b82efe66d8a1f4e40376755e2da9f35a0394f2c7d"
 }
