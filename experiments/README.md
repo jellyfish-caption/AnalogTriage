@@ -71,10 +71,4 @@ and transfer modules provide the broader task-compatible implementation used
 by the three-task wrappers. The device-level routing and ProbGen scope is
 listed in `phychip_v1_probgen_scope.json`.
 
-## Removed development branches
 
-The anonymous artifact omits the early `exp3`, `exp4`, and `exp6` branches, the
-minimal-scaffold control, the human-oracle upper bound, and the archived
-cohort-specific registration packet. None is required by the final method.
-The old campaign runner depended on private result directories and a fixed
-source hash; it is replaced by the fresh three-task wrapper above.
