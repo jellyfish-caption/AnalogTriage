@@ -14,7 +14,14 @@ SKIP_DIRS = {".git", ".mypy_cache", ".pytest_cache", ".ruff_cache", "__pycache__
 SKIP_SUFFIXES = {".pyc", ".pyo"}
 
 
-def sha256(path: Path) -> str:
+def artifact_sha256(path: Path) -> str:
+    try:
+        text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
+    except (UnicodeDecodeError, OSError):
+        text = None
+    if text is not None:
+        return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
     digest = hashlib.sha256()
     with path.open("rb") as handle:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
@@ -32,7 +39,7 @@ def main() -> None:
             or path.suffix.lower() in SKIP_SUFFIXES
         ):
             continue
-        rows.append((path.relative_to(ROOT).as_posix(), sha256(path)))
+        rows.append((path.relative_to(ROOT).as_posix(), artifact_sha256(path)))
     OUTPUT.write_text(
         "".join(f"{digest}  {relative}\n" for relative, digest in sorted(rows)),
         encoding="utf-8",

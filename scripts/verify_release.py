@@ -60,6 +60,13 @@ def sha256_normalized_text(path: Path) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def artifact_sha256(path: Path) -> str:
+    try:
+        return sha256_normalized_text(path)
+    except (UnicodeDecodeError, OSError):
+        return sha256(path)
+
+
 def check_credentials() -> None:
     env_files = [
         path
@@ -171,7 +178,10 @@ def check_manifest() -> None:
         expected, relative = line.split("  ", 1)
         path = ROOT / relative
         require(path.is_file(), f"manifest file missing: {relative}")
-        require(sha256(path) == expected, f"manifest hash mismatch: {relative}")
+        require(
+            artifact_sha256(path) == expected,
+            f"manifest hash mismatch: {relative}",
+        )
 
 
 def main() -> None:
