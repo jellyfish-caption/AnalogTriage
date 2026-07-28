@@ -1,0 +1,382 @@
+{
+  "attempt": 1,
+  "checker_sha256": "97a81366f7bba63f116359eb2784085353cd7a53710ac14ae967d2bb204e6c7a",
+  "history": [
+    {
+      "attempt": 1,
+      "score": 23,
+      "status": "agreement",
+      "total": 23
+    }
+  ],
+  "model": "gpt-5.4-mini",
+  "probe_sha256": "b72b120190765831fd9ed6e31dcb3964c6519bf3420d7e856ba9fa552ba43e65",
+  "rows": [
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-cs-stage-l2-v01/reference/candidate.sp",
+      "candidate_sha256": "b9ec02d5a8b4f2b8b2a3546356aebb21257b24c77edc24298f980c8523db7630",
+      "margins": {
+        "flatness": 2.3364499999999992,
+        "gain_high": 0.6412106884528264,
+        "gain_low": 1.3587893115471736,
+        "power": 0.0005970174999999998,
+        "settling": 0.0010149799999998566,
+        "step": 0.10509700000000036
+      },
+      "prediction": true,
+      "report": "gain=10.36 V/V, flatness=0.6636 dB, power=0.002403 W, step=-0.1051 V, settling_error=3.6e-05 V",
+      "truth": true
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-cs-stage-l2-v01/all_widths_x0p75/candidate.sp",
+      "candidate_sha256": "22b7d9d785b457cbc312361660234ac982c8205c7340b4fbc50d064eeb501835",
+      "margins": {
+        "flatness": 2.327400000000001,
+        "gain_high": 3.1166283721858568,
+        "gain_low": -1.1166283721858568,
+        "power": 0.0011845565000000002,
+        "settling": 0.0007712099999999422,
+        "step": 0.0800199999999999
+      },
+      "prediction": false,
+      "report": "gain=7.883 V/V, flatness=0.6726 dB, power=0.001815 W, step=-0.08002 V, settling_error=2.9e-05 V",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-cs-stage-l2-v01/all_widths_x0p90/candidate.sp",
+      "candidate_sha256": "f8cfb5def5a61f22dd6199b18d4b976fc051357c04bda6356c2a45eeb17b06bf",
+      "margins": {
+        "flatness": 2.3328500000000005,
+        "gain_high": 1.6225987381177198,
+        "gain_low": 0.3774012618822802,
+        "power": 0.0008310044999999999,
+        "settling": 0.0009195799999999688,
+        "step": 0.09515700000000007
+      },
+      "prediction": true,
+      "report": "gain=9.377 V/V, flatness=0.6671 dB, power=0.002169 W, step=-0.09516 V, settling_error=3.2e-05 V",
+      "truth": true
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-cs-stage-l2-v01/all_widths_x0p95/candidate.sp",
+      "candidate_sha256": "ae3cc6f9e7cba49d1e281463fab983eb55bee23b12d9c001f1be4ee6b47b173d",
+      "margins": {
+        "flatness": 2.3346599999999995,
+        "gain_high": 1.1304579893199485,
+        "gain_low": 0.8695420106800515,
+        "power": 0.0007138405,
+        "settling": 0.0009674300000001334,
+        "step": 0.10014200000000009
+      },
+      "prediction": true,
+      "report": "gain=9.87 V/V, flatness=0.6653 dB, power=0.002286 W, step=-0.1001 V, settling_error=3.4e-05 V",
+      "truth": true
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-cs-stage-l2-v01/all_widths_x1p05/candidate.sp",
+      "candidate_sha256": "66807e0471aca3f31e008c24da3d87f2761d153558f18b2101b3a1dea8517e4d",
+      "margins": {
+        "flatness": 2.338230000000003,
+        "gain_high": 0.15485157692367224,
+        "gain_low": 1.8451484230763278,
+        "power": 0.0004805339999999999,
+        "settling": 0.001063219999999716,
+        "step": 0.11002100000000029
+      },
+      "prediction": true,
+      "report": "gain=10.85 V/V, flatness=0.6618 dB, power=0.002519 W, step=-0.11 V, settling_error=3.7e-05 V",
+      "truth": true
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-cs-stage-l2-v01/all_widths_x1p10/candidate.sp",
+      "candidate_sha256": "a19f3eafd3d45328adee456e800737ce4d2ada6a9264d120ef3289be64bee56c",
+      "margins": {
+        "flatness": 2.340010000000003,
+        "gain_high": -0.3286458414071447,
+        "gain_low": 2.3286458414071447,
+        "power": 0.0003643880000000002,
+        "settling": 0.0011111600000000177,
+        "step": 0.11491500000000002
+      },
+      "prediction": false,
+      "report": "gain=11.33 V/V, flatness=0.66 dB, power=0.002636 W, step=-0.1149 V, settling_error=3.8e-05 V",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-cs-stage-l2-v01/all_widths_x1p25/candidate.sp",
+      "candidate_sha256": "1375237ddcfdd306452d52cc925d7779dd8976edb80bdd993443636b9782617a",
+      "margins": {
+        "flatness": 2.3453100000000013,
+        "gain_high": -1.762139867764171,
+        "gain_low": 3.762139867764171,
+        "power": 1.7964500000000258e-05,
+        "settling": 0.0012532000000000433,
+        "step": 0.1294190000000001
+      },
+      "prediction": false,
+      "report": "gain=12.76 V/V, flatness=0.6547 dB, power=0.002982 W, step=-0.1294 V, settling_error=4.1e-05 V",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-cs-stage-l2-v01/all_widths_x0p50/candidate.sp",
+      "candidate_sha256": "1f6017facbb61e86112a314ce8589117abc8ca4b6b6890928b78f6218d8d86c2",
+      "margins": {
+        "flatness": 2.31818,
+        "gain_high": 5.6665405195703755,
+        "gain_low": -3.6665405195703755,
+        "power": 0.00178077,
+        "settling": 0.0005216299999998686,
+        "step": 0.05416199999999996
+      },
+      "prediction": false,
+      "report": "gain=5.333 V/V, flatness=0.6818 dB, power=0.001219 W, step=-0.05416 V, settling_error=2e-05 V",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-cs-stage-l2-v01/all_widths_x2p00/candidate.sp",
+      "candidate_sha256": "b6dd23f9431ac9f635024d9e5212bf650aca0bccd9119dd5edf46c72cfbca842",
+      "margins": {
+        "flatness": 2.3708899999999993,
+        "gain_high": -8.562551580746703,
+        "gain_low": 10.562551580746703,
+        "power": -0.0016700754999999998,
+        "settling": 0.001928129999999919,
+        "step": 0.19811199999999998
+      },
+      "prediction": false,
+      "report": "gain=19.56 V/V, flatness=0.6291 dB, power=0.00467 W, step=-0.1981 V, settling_error=5.3e-05 V",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-cs-stage-l2-v01/all_resistors_x0p75/candidate.sp",
+      "candidate_sha256": "51f50557f7263b96e045236641a5d8518999b4771ce4381a9bcd90382bcf2306",
+      "margins": {
+        "flatness": 2.6089400000000005,
+        "gain_high": 3.1166283721858568,
+        "gain_low": -1.1166283721858568,
+        "power": 0.0005794090000000003,
+        "settling": 0.0007982800000001644,
+        "step": 0.08002699999999999
+      },
+      "prediction": false,
+      "report": "gain=7.883 V/V, flatness=0.3911 dB, power=0.002421 W, step=-0.08003 V, settling_error=2e-06 V",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-cs-stage-l2-v01/all_resistors_x0p90/candidate.sp",
+      "candidate_sha256": "3beb03ebb34202a083ce34ee47d704490f76403cf89bf19b4c2a3081d7a180ec",
+      "margins": {
+        "flatness": 2.4519699999999993,
+        "gain_high": 1.6225987381177198,
+        "gain_low": 0.3774012618822802,
+        "power": 0.0005900050000000002,
+        "settling": 0.0009376399999998197,
+        "step": 0.09516300000000003
+      },
+      "prediction": true,
+      "report": "gain=9.377 V/V, flatness=0.548 dB, power=0.00241 W, step=-0.09516 V, settling_error=1.4e-05 V",
+      "truth": true
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-cs-stage-l2-v01/all_resistors_x0p95/candidate.sp",
+      "candidate_sha256": "a2c385c17985dc8b9528a4bae5a1a01c45416d9ba88d56e7b80856a86e8f526e",
+      "margins": {
+        "flatness": 2.3952199999999984,
+        "gain_high": 1.1304579893199485,
+        "gain_low": 0.8695420106800515,
+        "power": 0.0005935160000000001,
+        "settling": 0.0009784699999998959,
+        "step": 0.10014600000000021
+      },
+      "prediction": true,
+      "report": "gain=9.87 V/V, flatness=0.6048 dB, power=0.002406 W, step=-0.1001 V, settling_error=2.3e-05 V",
+      "truth": true
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-cs-stage-l2-v01/all_resistors_x1p05/candidate.sp",
+      "candidate_sha256": "cfc2a328094fc8a8626965acb8ebf06066d59ea9725885a566fe3a7ca41a9588",
+      "margins": {
+        "flatness": 2.2757700000000014,
+        "gain_high": 0.15485157692367224,
+        "gain_low": 1.8451484230763278,
+        "power": 0.0006005084999999998,
+        "settling": 0.0010481599999998404,
+        "step": 0.11001500000000033
+      },
+      "prediction": true,
+      "report": "gain=10.85 V/V, flatness=0.7242 dB, power=0.002399 W, step=-0.11 V, settling_error=5.2e-05 V",
+      "truth": true
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-cs-stage-l2-v01/all_resistors_x1p10/candidate.sp",
+      "candidate_sha256": "847cd10ca25b71ab7ed32a21f19868ea4c87677b62b4db4da14f6bc6479f6a3e",
+      "margins": {
+        "flatness": 2.2133000000000003,
+        "gain_high": -0.3286458414071447,
+        "gain_low": 2.3286458414071447,
+        "power": 0.0006039894999999998,
+        "settling": 0.0010750199999998732,
+        "step": 0.11490100000000028
+      },
+      "prediction": false,
+      "report": "gain=11.33 V/V, flatness=0.7867 dB, power=0.002396 W, step=-0.1149 V, settling_error=7.4e-05 V",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-cs-stage-l2-v01/all_resistors_x1p25/candidate.sp",
+      "candidate_sha256": "679b84c47d352e3f1b761528c9c055ed49afefbdfe82172b9fb89fb4d69bcc95",
+      "margins": {
+        "flatness": 2.0162600000000026,
+        "gain_high": -1.762139867764171,
+        "gain_low": 3.762139867764171,
+        "power": 0.0006143715,
+        "settling": 0.00111657000000013,
+        "step": 0.12935600000000017
+      },
+      "prediction": false,
+      "report": "gain=12.76 V/V, flatness=0.9837 dB, power=0.002386 W, step=-0.1294 V, settling_error=0.000177 V",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-cs-stage-l2-v01/all_resistors_x0p50/candidate.sp",
+      "candidate_sha256": "827938fad9b3a20a84c53c6b86806bb7ed8c3943ba00606c05fd52f5e93ce063",
+      "margins": {
+        "flatness": 2.8192500000000003,
+        "gain_high": 5.6665405195703755,
+        "gain_low": -3.6665405195703755,
+        "power": 0.0005615405000000003,
+        "settling": 0.0005416899999999991,
+        "step": 0.05416799999999991
+      },
+      "prediction": false,
+      "report": "gain=5.333 V/V, flatness=0.1807 dB, power=0.002438 W, step=-0.05417 V, settling_error=0 V",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-cs-stage-l2-v01/all_resistors_x2p00/candidate.sp",
+      "candidate_sha256": "8394e8ca79141e4699143d89272965b4cbc13a16b47dda14a148f38fa8898a89",
+      "margins": {
+        "flatness": 0.8955599999999997,
+        "gain_high": -8.562551580746703,
+        "gain_low": 10.562551580746703,
+        "power": 0.0006649619999999998,
+        "settling": -1.9429999999986958e-05,
+        "step": 0.19645599999999988
+      },
+      "prediction": false,
+      "report": "gain=19.56 V/V, flatness=2.104 dB, power=0.002335 W, step=-0.1965 V, settling_error=0.001984 V",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-cs-stage-l2-v01/r_rd_x0p1/candidate.sp",
+      "candidate_sha256": "2d3f68bf24d2dfd9097d0630aa29e1442c7a8dbe5361fd7eb7273e4a419bc3c0",
+      "margins": {
+        "flatness": 2.9924463,
+        "gain_high": 9.907657314300197,
+        "gain_low": -7.907657314300197,
+        "power": 0.0005323955000000003,
+        "settling": 0.00011103999999999559,
+        "step": 0.01110299999999956
+      },
+      "prediction": false,
+      "report": "gain=1.092 V/V, flatness=0.007554 dB, power=0.002468 W, step=-0.0111 V, settling_error=0 V",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-cs-stage-l2-v01/r_rd_x10p0/candidate.sp",
+      "candidate_sha256": "e91a89ec96d069ac8da0842a57a29d0a8a96dc840570ee6df5c94f33dae58bcb",
+      "margins": {
+        "flatness": 2.98897,
+        "gain_high": 10.781623198861656,
+        "gain_low": -8.781623198861656,
+        "power": 0.0022574145,
+        "settling": 2.0918799999999973e-05,
+        "step": 0.0020908799999999972
+      },
+      "prediction": false,
+      "report": "gain=0.2184 V/V, flatness=0.01103 dB, power=0.0007426 W, step=-0.002092 V, settling_error=0 V",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-cs-stage-l2-v01/w_m1_x0p1/candidate.sp",
+      "candidate_sha256": "ecfc3d070b7abe2778297ddb450aac8c58b31adbecd3992e9e0a8148209dbf99",
+      "margins": {
+        "flatness": 2.30303529,
+        "gain_high": 9.907657339452317,
+        "gain_low": -7.907657339452317,
+        "power": 0.0027532395,
+        "settling": 0.00010702000000032186,
+        "step": 0.01110099999999928
+      },
+      "prediction": false,
+      "report": "gain=1.092 V/V, flatness=0.697 dB, power=0.0002468 W, step=-0.0111 V, settling_error=4e-06 V",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-cs-stage-l2-v01/w_m1_x10p0/candidate.sp",
+      "candidate_sha256": "524511f2d6204a59c0143b6cd68a924a71a5771046347752ff1ad1513fb71929",
+      "margins": {
+        "flatness": 2.9998900000000006,
+        "gain_high": 10.781623198861656,
+        "gain_low": -8.781623198861656,
+        "power": -0.004425855,
+        "settling": 2.0918799999999973e-05,
+        "step": 0.0020908799999999972
+      },
+      "prediction": false,
+      "report": "gain=0.2184 V/V, flatness=0.00011 dB, power=0.007426 W, step=-0.002092 V, settling_error=0 V",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-cs-stage-l2-v01/qualification_value_drain_resistor/candidate.sp",
+      "candidate_sha256": "cf02c9049a65b0f33e81fe2c489495f0dbd84cb267dd7cc718c6fb7f16d13b1c",
+      "margins": {
+        "flatness": 2.9331499999999995,
+        "gain_high": 7.758608417319453,
+        "gain_low": -5.758608417319453,
+        "power": 0.0005470765000000002,
+        "settling": 0.0003293400000000002,
+        "step": 0.03293300000000002
+      },
+      "prediction": false,
+      "report": "gain=3.241 V/V, flatness=0.06685 dB, power=0.002453 W, step=-0.03293 V, settling_error=0 V",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-cs-stage-l2-v01/qualification_struct_gate_grounded/candidate.sp",
+      "candidate_sha256": "0a4b3d647dced0b64846a43d951bb7f181518ecc78a121da79a2c09b37056adc",
+      "margins": {},
+      "prediction": false,
+      "report": "missing one or more required measurements",
+      "truth": false
+    }
+  ],
+  "schema_version": 1,
+  "score": 23,
+  "task_id": "tier0-cs-stage-l2-v01",
+  "total": 23,
+  "validation_summary_sha256": "8b5a92991e9776bb083b613b82efe66d8a1f4e40376755e2da9f35a0394f2c7d"
+}

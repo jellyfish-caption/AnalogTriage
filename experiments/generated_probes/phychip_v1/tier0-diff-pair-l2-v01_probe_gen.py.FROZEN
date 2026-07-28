@@ -1,0 +1,486 @@
+{
+  "attempt": 1,
+  "checker_sha256": "446891c2904c6ae16ce57ee0f92a2c3c33cc8282fd2819048655dad02e243c35",
+  "history": [
+    {
+      "attempt": 1,
+      "score": 31,
+      "status": "agreement",
+      "total": 31
+    }
+  ],
+  "model": "gpt-5.4-mini",
+  "probe_sha256": "baecb0200c71bd7e08e998e876f4d13ca3509d0b23bc34d3aa4f4fe5e25c8276",
+  "rows": [
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/reference/candidate.sp",
+      "candidate_sha256": "868fca17d39f48f409976631f5c9aef880235d72b2aeb887f51e46b722d1e915",
+      "margins": {
+        "av_dc_db_in_41_47": 2.6203900000000004,
+        "bw_500k_within_3db": 0.853430000000003,
+        "icmr_hi_within_2db": 1.9062300000000008,
+        "icmr_lo_within_2db": 1.968820000000001,
+        "pwr_mw_le_1p6": 0.13299300000000014
+      },
+      "prediction": true,
+      "report": "Av_dc=44.380 dB (41..47), Av@500kHz=42.233 dB, Pwr=1.467 mW (<=1.6), ICMR_lo=44.411 dB, ICMR_hi=44.286 dB",
+      "truth": true
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/all_widths_x0p75/candidate.sp",
+      "candidate_sha256": "3dd0734bc18f962c90ecc43cd47c448a841b464397a003011cd77630ce943587",
+      "margins": {
+        "av_dc_db_in_41_47": 2.6203900000000004,
+        "bw_500k_within_3db": -0.2969099999999969,
+        "icmr_hi_within_2db": 1.9062300000000008,
+        "icmr_lo_within_2db": 1.968820000000001,
+        "pwr_mw_le_1p6": 0.4997440000000002
+      },
+      "prediction": false,
+      "report": "Av_dc=44.380 dB (41..47), Av@500kHz=41.083 dB, Pwr=1.100 mW (<=1.6), ICMR_lo=44.411 dB, ICMR_hi=44.286 dB",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/all_widths_x0p90/candidate.sp",
+      "candidate_sha256": "da220cf5425f772a65467a8a9eb89c202da251b8aa98c47c2ac3bcbeac65d3ff",
+      "margins": {
+        "av_dc_db_in_41_47": 2.6203900000000004,
+        "bw_500k_within_3db": 0.47332999999999714,
+        "icmr_hi_within_2db": 1.9062300000000008,
+        "icmr_lo_within_2db": 1.968820000000001,
+        "pwr_mw_le_1p6": 0.2796930000000002
+      },
+      "prediction": true,
+      "report": "Av_dc=44.380 dB (41..47), Av@500kHz=41.853 dB, Pwr=1.320 mW (<=1.6), ICMR_lo=44.411 dB, ICMR_hi=44.286 dB",
+      "truth": true
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/all_widths_x0p95/candidate.sp",
+      "candidate_sha256": "b6cd47774fee70aeb61ac7758db7e62c15807880bd9b1c9b49645888f346d031",
+      "margins": {
+        "av_dc_db_in_41_47": 2.6203900000000004,
+        "bw_500k_within_3db": 0.6742300000000014,
+        "icmr_hi_within_2db": 1.9062300000000008,
+        "icmr_lo_within_2db": 1.968820000000001,
+        "pwr_mw_le_1p6": 0.20634300000000017
+      },
+      "prediction": true,
+      "report": "Av_dc=44.380 dB (41..47), Av@500kHz=42.054 dB, Pwr=1.394 mW (<=1.6), ICMR_lo=44.411 dB, ICMR_hi=44.286 dB",
+      "truth": true
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/all_widths_x1p05/candidate.sp",
+      "candidate_sha256": "2892f95c143384b7d5fcaaab0b06ffc09ece15c7f40104cbc430bbebb460b3fb",
+      "margins": {
+        "av_dc_db_in_41_47": 2.6203900000000004,
+        "bw_500k_within_3db": 1.0138000000000034,
+        "icmr_hi_within_2db": 1.9062300000000008,
+        "icmr_lo_within_2db": 1.968820000000001,
+        "pwr_mw_le_1p6": 0.059642000000000195
+      },
+      "prediction": true,
+      "report": "Av_dc=44.380 dB (41..47), Av@500kHz=42.393 dB, Pwr=1.540 mW (<=1.6), ICMR_lo=44.411 dB, ICMR_hi=44.286 dB",
+      "truth": true
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/all_widths_x1p10/candidate.sp",
+      "candidate_sha256": "6a6355d0f5f0da690e030b40acd5a14656d888c8ab168d3999e354a07e3d4152",
+      "margins": {
+        "av_dc_db_in_41_47": 2.6203900000000004,
+        "bw_500k_within_3db": 1.1577600000000032,
+        "icmr_hi_within_2db": 1.9062300000000008,
+        "icmr_lo_within_2db": 1.968820000000001,
+        "pwr_mw_le_1p6": -0.013707999999999831
+      },
+      "prediction": false,
+      "report": "Av_dc=44.380 dB (41..47), Av@500kHz=42.537 dB, Pwr=1.614 mW (<=1.6), ICMR_lo=44.411 dB, ICMR_hi=44.286 dB",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/all_widths_x1p25/candidate.sp",
+      "candidate_sha256": "5f2bb64dbe2d2503f1d5f9edfe14d00b8fc0c2aa6b1960f8733ca9e1bb3a6edc",
+      "margins": {
+        "av_dc_db_in_41_47": 2.6203900000000004,
+        "bw_500k_within_3db": 1.5103700000000018,
+        "icmr_hi_within_2db": 1.9062300000000008,
+        "icmr_lo_within_2db": 1.968820000000001,
+        "pwr_mw_le_1p6": -0.23375899999999983
+      },
+      "prediction": false,
+      "report": "Av_dc=44.380 dB (41..47), Av@500kHz=42.890 dB, Pwr=1.834 mW (<=1.6), ICMR_lo=44.411 dB, ICMR_hi=44.286 dB",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/all_widths_x0p50/candidate.sp",
+      "candidate_sha256": "e87d3ab86385a02f2adfa36c71045c4e71fa4aff8b56274ab328d6007e71c8b6",
+      "margins": {
+        "av_dc_db_in_41_47": 2.6203900000000004,
+        "bw_500k_within_3db": -2.5105099999999965,
+        "icmr_hi_within_2db": 1.9062300000000008,
+        "icmr_lo_within_2db": 1.968820000000001,
+        "pwr_mw_le_1p6": 0.8664963000000001
+      },
+      "prediction": false,
+      "report": "Av_dc=44.380 dB (41..47), Av@500kHz=38.869 dB, Pwr=0.734 mW (<=1.6), ICMR_lo=44.411 dB, ICMR_hi=44.286 dB",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/all_widths_x2p00/candidate.sp",
+      "candidate_sha256": "b061c3a009387c73fefa0d7ef77c5bc61a408404bb99c708a6aed3d700c433de",
+      "margins": {
+        "av_dc_db_in_41_47": 2.6203900000000004,
+        "bw_500k_within_3db": 2.3560099999999977,
+        "icmr_hi_within_2db": 1.9062300000000008,
+        "icmr_lo_within_2db": 1.968820000000001,
+        "pwr_mw_le_1p6": -1.334015
+      },
+      "prediction": false,
+      "report": "Av_dc=44.380 dB (41..47), Av@500kHz=43.736 dB, Pwr=2.934 mW (<=1.6), ICMR_lo=44.411 dB, ICMR_hi=44.286 dB",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/w_m5_x0p1/candidate.sp",
+      "candidate_sha256": "2ffbcf78b89f825e15f7612c34d27596732cff5a834a92dc92619d4aab3ff8f7",
+      "margins": {
+        "av_dc_db_in_41_47": -7.352400000000003,
+        "bw_500k_within_3db": -15.060550000000006,
+        "icmr_hi_within_2db": 1.9061400000000006,
+        "icmr_lo_within_2db": 1.9696200000000061,
+        "pwr_mw_le_1p6": 1.452685
+      },
+      "prediction": false,
+      "report": "Av_dc=54.352 dB (41..47), Av@500kHz=36.292 dB, Pwr=0.147 mW (<=1.6), ICMR_lo=54.383 dB, ICMR_hi=54.259 dB",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/w_m5_x0p5/candidate.sp",
+      "candidate_sha256": "d3ecc7fd64386d626dd7fa46d445a60d464a1a726f3f07b165950e17b1efa31c",
+      "margins": {
+        "av_dc_db_in_41_47": -0.3782599999999974,
+        "bw_500k_within_3db": -2.491029999999995,
+        "icmr_hi_within_2db": 1.9061900000000023,
+        "icmr_lo_within_2db": 1.9687999999999946,
+        "pwr_mw_le_1p6": 0.8651822000000001
+      },
+      "prediction": false,
+      "report": "Av_dc=47.378 dB (41..47), Av@500kHz=41.887 dB, Pwr=0.735 mW (<=1.6), ICMR_lo=47.409 dB, ICMR_hi=47.284 dB",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/w_m5_x2p0/candidate.sp",
+      "candidate_sha256": "5f810cceaebdf4a1fff203636299e857c020c18be1eb35cceda4cfebb0f1f0d8",
+      "margins": {
+        "av_dc_db_in_41_47": 0.38580000000000325,
+        "bw_500k_within_3db": 2.3507099999999994,
+        "icmr_hi_within_2db": 1.9062899999999985,
+        "icmr_lo_within_2db": 1.9688400000000001,
+        "pwr_mw_le_1p6": -1.326597
+      },
+      "prediction": false,
+      "report": "Av_dc=41.386 dB (41..47), Av@500kHz=40.737 dB, Pwr=2.927 mW (<=1.6), ICMR_lo=41.417 dB, ICMR_hi=41.292 dB",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/w_m5_x10p0/candidate.sp",
+      "candidate_sha256": "d8ef9dc327b79ace8dd9b613d357e532ca041c2057aecd2e89438d0111ce958d",
+      "margins": {
+        "av_dc_db_in_41_47": -6.012169999999998,
+        "bw_500k_within_3db": 2.963079999999998,
+        "icmr_hi_within_2db": 1.384439999999998,
+        "icmr_lo_within_2db": 1.4155800000000056,
+        "pwr_mw_le_1p6": -11.18435
+      },
+      "prediction": false,
+      "report": "Av_dc=34.988 dB (41..47), Av@500kHz=34.951 dB, Pwr=12.784 mW (<=1.6), ICMR_lo=35.572 dB, ICMR_hi=34.372 dB",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/w_m1_x0p1/candidate.sp",
+      "candidate_sha256": "343028b906125ba7811f0237ef2bd3d3cb72b92358c6e5ecf1950b8cbe248523",
+      "margins": {
+        "av_dc_db_in_41_47": -49.66169,
+        "bw_500k_within_3db": 2.999828000000001,
+        "icmr_hi_within_2db": -1.4334740000000004,
+        "icmr_lo_within_2db": 0.8403449999999992,
+        "pwr_mw_le_1p6": 0.30099300000000007
+      },
+      "prediction": false,
+      "report": "Av_dc=-8.662 dB (41..47), Av@500kHz=-8.662 dB, Pwr=1.299 mW (<=1.6), ICMR_lo=-9.821 dB, ICMR_hi=-5.228 dB",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/w_m1_x0p5/candidate.sp",
+      "candidate_sha256": "fcb58a95fc95591b6d6c5613076bc3a66d61fc65d4213f1d5f777498bdf50257",
+      "margins": {
+        "av_dc_db_in_41_47": -41.2490245,
+        "bw_500k_within_3db": 2.9997526,
+        "icmr_hi_within_2db": 1.8903845,
+        "icmr_lo_within_2db": 1.9629915,
+        "pwr_mw_le_1p6": 0.1365510000000001
+      },
+      "prediction": false,
+      "report": "Av_dc=-0.249 dB (41..47), Av@500kHz=-0.249 dB, Pwr=1.463 mW (<=1.6), ICMR_lo=-0.212 dB, ICMR_hi=-0.359 dB",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/w_m1_x2p0/candidate.sp",
+      "candidate_sha256": "63d55d755d482a2ff1f708a071dac3716fa638cc5286ecb4b1c13c338be449e3",
+      "margins": {
+        "av_dc_db_in_41_47": -41.6481526,
+        "bw_500k_within_3db": 2.9998308,
+        "icmr_hi_within_2db": 1.9708059,
+        "icmr_lo_within_2db": 1.9903080000000002,
+        "pwr_mw_le_1p6": 0.13132500000000014
+      },
+      "prediction": false,
+      "report": "Av_dc=-0.648 dB (41..47), Av@500kHz=-0.648 dB, Pwr=1.469 mW (<=1.6), ICMR_lo=-0.638 dB, ICMR_hi=-0.677 dB",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/w_m1_x10p0/candidate.sp",
+      "candidate_sha256": "54f88fd040006eda259a613ad7388424510e3a813c1b37f4501720e43d87fe3c",
+      "margins": {
+        "av_dc_db_in_41_47": -50.417153,
+        "bw_500k_within_3db": 2.9999340000000014,
+        "icmr_hi_within_2db": 1.970536000000001,
+        "icmr_lo_within_2db": 1.990212999999999,
+        "pwr_mw_le_1p6": 0.12784700000000004
+      },
+      "prediction": false,
+      "report": "Av_dc=-9.417 dB (41..47), Av@500kHz=-9.417 dB, Pwr=1.472 mW (<=1.6), ICMR_lo=-9.407 dB, ICMR_hi=-9.447 dB",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/w_m2_x0p1/candidate.sp",
+      "candidate_sha256": "5ec81442e0753b905048b7deca0100afc42710fdb667713583c6aa052528101c",
+      "margins": {
+        "av_dc_db_in_41_47": -60.40003,
+        "bw_500k_within_3db": 2.9999300000000027,
+        "icmr_hi_within_2db": 1.9707299999999996,
+        "icmr_lo_within_2db": 1.9902999999999977,
+        "pwr_mw_le_1p6": 0.13609800000000005
+      },
+      "prediction": false,
+      "report": "Av_dc=-19.400 dB (41..47), Av@500kHz=-19.400 dB, Pwr=1.464 mW (<=1.6), ICMR_lo=-19.390 dB, ICMR_hi=-19.429 dB",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/w_m2_x0p5/candidate.sp",
+      "candidate_sha256": "55d6fa08fc1d3e9b5f17666e94e9b00d1a70531b41d7fb4ff467ad4ac098e4aa",
+      "margins": {
+        "av_dc_db_in_41_47": -44.651008,
+        "bw_500k_within_3db": 2.999831,
+        "icmr_hi_within_2db": 1.9709090000000002,
+        "icmr_lo_within_2db": 1.9916900000000002,
+        "pwr_mw_le_1p6": 0.13433800000000007
+      },
+      "prediction": false,
+      "report": "Av_dc=-3.651 dB (41..47), Av@500kHz=-3.651 dB, Pwr=1.466 mW (<=1.6), ICMR_lo=-3.643 dB, ICMR_hi=-3.680 dB",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/w_m2_x2p0/candidate.sp",
+      "candidate_sha256": "ced1b255ce0d119e31edea6fb5f0fac8d3c2c943ef3b68317b7915c8ec135c04",
+      "margins": {
+        "av_dc_db_in_41_47": -41.2463904,
+        "bw_500k_within_3db": 2.9998761,
+        "icmr_hi_within_2db": 1.8905346,
+        "icmr_lo_within_2db": 1.9630381,
+        "pwr_mw_le_1p6": 0.13290000000000002
+      },
+      "prediction": false,
+      "report": "Av_dc=-0.246 dB (41..47), Av@500kHz=-0.247 dB, Pwr=1.467 mW (<=1.6), ICMR_lo=-0.209 dB, ICMR_hi=-0.356 dB",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/w_m2_x10p0/candidate.sp",
+      "candidate_sha256": "735ca8628145172bab0c5f513964b3016130943909fa176e37c250e24955f7bb",
+      "margins": {
+        "av_dc_db_in_41_47": -46.107299,
+        "bw_500k_within_3db": 2.9999660000000006,
+        "icmr_hi_within_2db": 1.9851650000000003,
+        "icmr_lo_within_2db": 1.9950320000000001,
+        "pwr_mw_le_1p6": 0.13289700000000004
+      },
+      "prediction": false,
+      "report": "Av_dc=-5.107 dB (41..47), Av@500kHz=-5.107 dB, Pwr=1.467 mW (<=1.6), ICMR_lo=-5.102 dB, ICMR_hi=-5.122 dB",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/w_m3_x0p1/candidate.sp",
+      "candidate_sha256": "a75af6feb84475deb1ee042d2e1a054a52dcb6ca856acfa662a943581947b82e",
+      "margins": {
+        "av_dc_db_in_41_47": -52.44622,
+        "bw_500k_within_3db": 2.9999800000000008,
+        "icmr_hi_within_2db": 1.97058,
+        "icmr_lo_within_2db": 1.9901400000000002,
+        "pwr_mw_le_1p6": 0.13296700000000006
+      },
+      "prediction": false,
+      "report": "Av_dc=-11.446 dB (41..47), Av@500kHz=-11.446 dB, Pwr=1.467 mW (<=1.6), ICMR_lo=-11.436 dB, ICMR_hi=-11.476 dB",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/w_m3_x0p5/candidate.sp",
+      "candidate_sha256": "83341b65859c991fc6ecf46143007a4168aa2d562cfba5d04667324e5f2d5f0c",
+      "margins": {
+        "av_dc_db_in_41_47": -42.367306,
+        "bw_500k_within_3db": 2.999886,
+        "icmr_hi_within_2db": 1.9713999999999998,
+        "icmr_lo_within_2db": 1.990332,
+        "pwr_mw_le_1p6": 0.13294800000000007
+      },
+      "prediction": false,
+      "report": "Av_dc=-1.367 dB (41..47), Av@500kHz=-1.367 dB, Pwr=1.467 mW (<=1.6), ICMR_lo=-1.358 dB, ICMR_hi=-1.396 dB",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/w_m3_x2p0/candidate.sp",
+      "candidate_sha256": "727c590f867776524ca71748c7b277b5d796fc91464ed0d26fd8d2aecd40e1fa",
+      "margins": {
+        "av_dc_db_in_41_47": -41.2272357,
+        "bw_500k_within_3db": 2.9996998,
+        "icmr_hi_within_2db": 1.8903094,
+        "icmr_lo_within_2db": 1.9629644,
+        "pwr_mw_le_1p6": 0.13429400000000014
+      },
+      "prediction": false,
+      "report": "Av_dc=-0.227 dB (41..47), Av@500kHz=-0.228 dB, Pwr=1.466 mW (<=1.6), ICMR_lo=-0.190 dB, ICMR_hi=-0.337 dB",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/w_m3_x10p0/candidate.sp",
+      "candidate_sha256": "177b6e1a9d8f1c883bb3b59470aa80ae91ea9049ee76350589c0d8582ad4dcd6",
+      "margins": {
+        "av_dc_db_in_41_47": -46.1047,
+        "bw_500k_within_3db": 2.9997870000000004,
+        "icmr_hi_within_2db": 1.9851809999999999,
+        "icmr_lo_within_2db": 1.995037,
+        "pwr_mw_le_1p6": 0.13605299999999998
+      },
+      "prediction": false,
+      "report": "Av_dc=-5.105 dB (41..47), Av@500kHz=-5.105 dB, Pwr=1.464 mW (<=1.6), ICMR_lo=-5.100 dB, ICMR_hi=-5.120 dB",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/w_m4_x0p1/candidate.sp",
+      "candidate_sha256": "07057bbb4529836bb7151621c4c25d08acedcb60cba9d0830ecad656fbcb555b",
+      "margins": {
+        "av_dc_db_in_41_47": -46.116447,
+        "bw_500k_within_3db": 2.9997860000000003,
+        "icmr_hi_within_2db": 1.9852559999999997,
+        "icmr_lo_within_2db": 1.995063,
+        "pwr_mw_le_1p6": 0.13608900000000013
+      },
+      "prediction": false,
+      "report": "Av_dc=-5.116 dB (41..47), Av@500kHz=-5.117 dB, Pwr=1.464 mW (<=1.6), ICMR_lo=-5.112 dB, ICMR_hi=-5.131 dB",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/w_m4_x0p5/candidate.sp",
+      "candidate_sha256": "6c40d7ec48506cf53bbfd7da005eca81649b66f1216b7f554609e6d6b43b596b",
+      "margins": {
+        "av_dc_db_in_41_47": -41.2589239,
+        "bw_500k_within_3db": 2.9997006,
+        "icmr_hi_within_2db": 1.890918,
+        "icmr_lo_within_2db": 1.9631165,
+        "pwr_mw_le_1p6": 0.1343080000000001
+      },
+      "prediction": false,
+      "report": "Av_dc=-0.259 dB (41..47), Av@500kHz=-0.259 dB, Pwr=1.466 mW (<=1.6), ICMR_lo=-0.222 dB, ICMR_hi=-0.368 dB",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/w_m4_x2p0/candidate.sp",
+      "candidate_sha256": "3bae91070c996c4a90d35841935e94d0420050dd2a5d837d1e3bbce90379d6d2",
+      "margins": {
+        "av_dc_db_in_41_47": -45.377266,
+        "bw_500k_within_3db": 2.9999439999999993,
+        "icmr_hi_within_2db": 1.9707569999999999,
+        "icmr_lo_within_2db": 1.9902890000000006,
+        "pwr_mw_le_1p6": 0.1329410000000002
+      },
+      "prediction": false,
+      "report": "Av_dc=-4.377 dB (41..47), Av@500kHz=-4.377 dB, Pwr=1.467 mW (<=1.6), ICMR_lo=-4.368 dB, ICMR_hi=-4.407 dB",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/w_m4_x10p0/candidate.sp",
+      "candidate_sha256": "b953f4eb19045a098c1189bb1cec6bfc4c7787beae653885378dd414ee53b57f",
+      "margins": {
+        "av_dc_db_in_41_47": -62.4844,
+        "bw_500k_within_3db": 3.0,
+        "icmr_hi_within_2db": 1.9702300000000008,
+        "icmr_lo_within_2db": 1.9901199999999974,
+        "pwr_mw_le_1p6": 0.13293700000000008
+      },
+      "prediction": false,
+      "report": "Av_dc=-21.484 dB (41..47), Av@500kHz=-21.484 dB, Pwr=1.467 mW (<=1.6), ICMR_lo=-21.475 dB, ICMR_hi=-21.514 dB",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/qualification_value_input_pair_width/candidate.sp",
+      "candidate_sha256": "8adb76194ffd8c86bf53b92b771210e228ca129eeb89a914a5e08d1dd5caf1da",
+      "margins": {
+        "av_dc_db_in_41_47": -49.66169,
+        "bw_500k_within_3db": 2.999828000000001,
+        "icmr_hi_within_2db": -1.4334740000000004,
+        "icmr_lo_within_2db": 0.8403449999999992,
+        "pwr_mw_le_1p6": 0.30099300000000007
+      },
+      "prediction": false,
+      "report": "Av_dc=-8.662 dB (41..47), Av@500kHz=-8.662 dB, Pwr=1.299 mW (<=1.6), ICMR_lo=-9.821 dB, ICMR_hi=-5.228 dB",
+      "truth": false
+    },
+    {
+      "agreement": true,
+      "candidate_path": "experiments/phychip_v1_runs/full_routing_validation_analog3_20260721_99408/tier0-diff-pair-l2-v01/qualification_struct_active_load_gate/candidate.sp",
+      "candidate_sha256": "be7a2c56f5219609be3add96cd4ab883abebafb2fa9b822a3fb41b543c3711bf",
+      "margins": {
+        "av_dc_db_in_41_47": -47.094797,
+        "bw_500k_within_3db": 2.999789,
+        "icmr_hi_within_2db": 1.999473,
+        "icmr_lo_within_2db": 1.9998269999999998,
+        "pwr_mw_le_1p6": 0.13670100000000018
+      },
+      "prediction": false,
+      "report": "Av_dc=-6.095 dB (41..47), Av@500kHz=-6.095 dB, Pwr=1.463 mW (<=1.6), ICMR_lo=-6.095 dB, ICMR_hi=-6.095 dB",
+      "truth": false
+    }
+  ],
+  "schema_version": 1,
+  "score": 31,
+  "task_id": "tier0-diff-pair-l2-v01",
+  "total": 31,
+  "validation_summary_sha256": "8b5a92991e9776bb083b613b82efe66d8a1f4e40376755e2da9f35a0394f2c7d"
+}

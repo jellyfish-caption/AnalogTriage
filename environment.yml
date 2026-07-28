@@ -1,0 +1,17 @@
+name: analogtriage-review
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - ngspice=36
+  - pyspice=1.5
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - pip
+  - pip:
+      - openai>=1.0
+      - python-dotenv>=1.0
+      - pytest>=8.0
+

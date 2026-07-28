@@ -1,0 +1,25 @@
+# Credentials
+.env
+.env.*
+.openai_key
+*.pem
+*.key
+*credentials*
+*secret*
+
+# Generated model and experiment outputs
+runs/
+outputs/
+artifacts/generated/
+*.log
+*.out
+
+# Python and editor state
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.vscode/
+.idea/
+

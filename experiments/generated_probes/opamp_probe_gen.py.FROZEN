@@ -1,0 +1,25 @@
+family=opamp mode=dc_screen attempt=2 score=1/24 model=gpt-5.4-mini
+truth=True pred=DEFER gpt-5.4-mini__global_baseline/p18/0/p18_0_0_netlist.sp
+truth=True pred=DEFER gpt-5.4-mini__global_baseline/p18/10/p18_10_0_netlist.sp
+truth=True pred=DEFER gpt-5.4-mini__global_baseline/p18/11/p18_11_0_netlist.sp
+truth=True pred=DEFER gpt-5.4-mini__global_baseline/p18/12/p18_12_0_netlist.sp
+truth=True pred=DEFER gpt-5.4-mini__global_baseline/p18/13/p18_13_0_netlist.sp
+truth=True pred=DEFER gpt-5.4-mini__global_baseline/p18/15/p18_15_0_netlist.sp
+truth=True pred=DEFER gpt-5.4-mini__global_baseline/p18/16/p18_16_0_netlist.sp
+truth=True pred=DEFER gpt-5.4-mini__global_baseline/p18/17/p18_17_0_netlist.sp
+truth=True pred=DEFER gpt-5.4-mini__global_baseline/p18/18/p18_18_0_netlist.sp
+truth=False pred=FAIL gpt-5.4-mini__global_baseline/p18/19/p18_19_0_netlist.sp
+truth=True pred=DEFER gpt-5.4-mini__global_baseline/p18/2/p18_2_0_netlist.sp
+truth=True pred=DEFER gpt-5.4-mini__global_baseline/p18/3/p18_3_0_netlist.sp
+truth=True pred=DEFER gpt-5.4-mini__global_baseline/p20/0/p20_0_0_netlist.sp
+truth=False pred=DEFER gpt-5.4-mini__global_baseline/p20/1/p20_1_0_netlist.sp
+truth=True pred=DEFER gpt-5.4-mini__global_baseline/p20/10/p20_10_0_netlist.sp
+truth=True pred=DEFER gpt-5.4-mini__global_baseline/p20/11/p20_11_0_netlist.sp
+truth=True pred=DEFER gpt-5.4-mini__global_baseline/p20/12/p20_12_0_netlist.sp
+truth=False pred=DEFER gpt-5.4-mini__global_baseline/p20/13/p20_13_0_netlist.sp
+truth=True pred=DEFER gpt-5.4-mini__global_baseline/p20/14/p20_14_0_netlist.sp
+truth=True pred=DEFER gpt-5.4-mini__global_baseline/p20/15/p20_15_0_netlist.sp
+truth=True pred=DEFER gpt-5.4-mini__global_baseline/p20/16/p20_16_0_netlist.sp
+truth=True pred=DEFER gpt-5.4-mini__global_baseline/p20/17/p20_17_0_netlist.sp
+truth=False pred=DEFER gpt-5.4-mini__global_baseline/p20/18/p20_18_0_netlist.sp
+truth=True pred=DEFER gpt-5.4-mini__global_baseline/p20/19/p20_19_0_netlist.sp

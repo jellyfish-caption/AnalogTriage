@@ -1,0 +1,659 @@
+{
+  "all_tasks_qualified": true,
+  "campaign_id": "phychip-v1-analog3-structural-diagnostic-qualification-v1",
+  "diagnostic_source": "experiments/phychip_v1_structural_diag.py",
+  "diagnostic_source_sha256": "7ad7b0002d6f45288c9a1c9510bb34034ff7c68ccc27410933f82f70406e221e",
+  "rows": [
+    {
+      "candidate_sha256": "be05581e6bc373c53057a120b8d6b5b1a199a4121fd75647d1441c3e58ba7fd3",
+      "defects": [],
+      "family": "reference",
+      "name": "reference",
+      "official_verdict": "PASS",
+      "task_id": "tier0-current-mirror-l2-v01"
+    },
+    {
+      "candidate_sha256": "d996f8df8ff9c91aa4e863fca6ae137e849d73340da34ac9d4152c239356e096",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_widths_x0p75",
+      "official_verdict": "PASS",
+      "task_id": "tier0-current-mirror-l2-v01"
+    },
+    {
+      "candidate_sha256": "e6b01010be31a89ed469974bfeb5e9f8da0d6e335038ce3f3c7a8cd93e1be902",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_widths_x0p90",
+      "official_verdict": "PASS",
+      "task_id": "tier0-current-mirror-l2-v01"
+    },
+    {
+      "candidate_sha256": "042574871afb5f7b1247b6ebafafbf3f1f841b5661c1c03211798cdd0edd67ac",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_widths_x0p95",
+      "official_verdict": "PASS",
+      "task_id": "tier0-current-mirror-l2-v01"
+    },
+    {
+      "candidate_sha256": "40f6e17c89e537b7f9b72eb1feb1442246119a21db35a19b7206cb89caec8053",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_widths_x1p05",
+      "official_verdict": "PASS",
+      "task_id": "tier0-current-mirror-l2-v01"
+    },
+    {
+      "candidate_sha256": "f70b1aeece6a548b9d1b0b8dc82602bf6f481305682f27c7b30fd9b3698caa8a",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_widths_x1p10",
+      "official_verdict": "PASS",
+      "task_id": "tier0-current-mirror-l2-v01"
+    },
+    {
+      "candidate_sha256": "97ca5c4c6b2416b2b62c01c9f3a36197468a3b663c2a52063bff5e4f42b2acd3",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_widths_x1p25",
+      "official_verdict": "PASS",
+      "task_id": "tier0-current-mirror-l2-v01"
+    },
+    {
+      "candidate_sha256": "0e33fd9482aa04568a30a27bdff8c332022772aab636ea70dd7db014c2bf0d10",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_widths_x0p50",
+      "official_verdict": "PASS",
+      "task_id": "tier0-current-mirror-l2-v01"
+    },
+    {
+      "candidate_sha256": "76fbb76bed59f76e097430a85ef594f92867d8101fbb5eda9116255edb760804",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_widths_x2p00",
+      "official_verdict": "PASS",
+      "task_id": "tier0-current-mirror-l2-v01"
+    },
+    {
+      "candidate_sha256": "8d382f7ab8e056273d6cd92c0c0949701603bec8010e83e717db0315a658878a",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "w_m1_x0p1",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-current-mirror-l2-v01"
+    },
+    {
+      "candidate_sha256": "c9c7abd9c10f82e26a7aa5a7b7780d5c6267e02ccf55bd018186a184bcd17acc",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "w_m1_x0p5",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-current-mirror-l2-v01"
+    },
+    {
+      "candidate_sha256": "8f9c877aa11fc59ed00d96c81aefe3ae0e7a18f9b80409ff0d83778ed7de030f",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "w_m1_x2p0",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-current-mirror-l2-v01"
+    },
+    {
+      "candidate_sha256": "0af5180352d09a561f0957b029bd2653ced0566e9b7069b16154009673d3258d",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "w_m1_x10p0",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-current-mirror-l2-v01"
+    },
+    {
+      "candidate_sha256": "26f9fe6f8231648f2e66818556c8ea2a0865fe6c1971d20ba5565d1c99108e97",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "w_m2_x0p1",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-current-mirror-l2-v01"
+    },
+    {
+      "candidate_sha256": "d6c4c36c50aad5bf0a4b42a055d319dcda871da572ceb000d7cc96b7ea1c5312",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "w_m2_x0p5",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-current-mirror-l2-v01"
+    },
+    {
+      "candidate_sha256": "10f45984f2fc4223cfcb725ba5804f9d96d1b891565653ba4462faa6626860a1",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "w_m2_x2p0",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-current-mirror-l2-v01"
+    },
+    {
+      "candidate_sha256": "74735001ded88b32f0fdc755da9bb069f8cb91c7dc3de8d989407a7ad00c36bd",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "w_m2_x10p0",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-current-mirror-l2-v01"
+    },
+    {
+      "candidate_sha256": "4ba045f3e2f209e8835a09dcac9bfeadaaeb61a9a12bb1e3a2c0983a93074f91",
+      "defects": [],
+      "family": "qualification_value",
+      "name": "qualification_value_m2_width_half",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-current-mirror-l2-v01"
+    },
+    {
+      "candidate_sha256": "9bf59d2fffac9e2ba2fae017542bc767c4b584feebf8b348fef53d841df3cd19",
+      "defects": [
+        {
+          "devices": [
+            "M2"
+          ],
+          "kind": "broken_mirror_gate",
+          "message": "Output device M2 gate is vss, not the diode-reference node ref.",
+          "nets": [
+            "vss",
+            "ref"
+          ]
+        }
+      ],
+      "family": "qualification_structural",
+      "name": "qualification_struct_m2_gate_grounded",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-current-mirror-l2-v01"
+    },
+    {
+      "candidate_sha256": "b9ec02d5a8b4f2b8b2a3546356aebb21257b24c77edc24298f980c8523db7630",
+      "defects": [],
+      "family": "reference",
+      "name": "reference",
+      "official_verdict": "PASS",
+      "task_id": "tier0-cs-stage-l2-v01"
+    },
+    {
+      "candidate_sha256": "22b7d9d785b457cbc312361660234ac982c8205c7340b4fbc50d064eeb501835",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_widths_x0p75",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-cs-stage-l2-v01"
+    },
+    {
+      "candidate_sha256": "f8cfb5def5a61f22dd6199b18d4b976fc051357c04bda6356c2a45eeb17b06bf",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_widths_x0p90",
+      "official_verdict": "PASS",
+      "task_id": "tier0-cs-stage-l2-v01"
+    },
+    {
+      "candidate_sha256": "ae3cc6f9e7cba49d1e281463fab983eb55bee23b12d9c001f1be4ee6b47b173d",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_widths_x0p95",
+      "official_verdict": "PASS",
+      "task_id": "tier0-cs-stage-l2-v01"
+    },
+    {
+      "candidate_sha256": "66807e0471aca3f31e008c24da3d87f2761d153558f18b2101b3a1dea8517e4d",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_widths_x1p05",
+      "official_verdict": "PASS",
+      "task_id": "tier0-cs-stage-l2-v01"
+    },
+    {
+      "candidate_sha256": "a19f3eafd3d45328adee456e800737ce4d2ada6a9264d120ef3289be64bee56c",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_widths_x1p10",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-cs-stage-l2-v01"
+    },
+    {
+      "candidate_sha256": "1375237ddcfdd306452d52cc925d7779dd8976edb80bdd993443636b9782617a",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_widths_x1p25",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-cs-stage-l2-v01"
+    },
+    {
+      "candidate_sha256": "1f6017facbb61e86112a314ce8589117abc8ca4b6b6890928b78f6218d8d86c2",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_widths_x0p50",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-cs-stage-l2-v01"
+    },
+    {
+      "candidate_sha256": "b6dd23f9431ac9f635024d9e5212bf650aca0bccd9119dd5edf46c72cfbca842",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_widths_x2p00",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-cs-stage-l2-v01"
+    },
+    {
+      "candidate_sha256": "51f50557f7263b96e045236641a5d8518999b4771ce4381a9bcd90382bcf2306",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_resistors_x0p75",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-cs-stage-l2-v01"
+    },
+    {
+      "candidate_sha256": "3beb03ebb34202a083ce34ee47d704490f76403cf89bf19b4c2a3081d7a180ec",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_resistors_x0p90",
+      "official_verdict": "PASS",
+      "task_id": "tier0-cs-stage-l2-v01"
+    },
+    {
+      "candidate_sha256": "a2c385c17985dc8b9528a4bae5a1a01c45416d9ba88d56e7b80856a86e8f526e",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_resistors_x0p95",
+      "official_verdict": "PASS",
+      "task_id": "tier0-cs-stage-l2-v01"
+    },
+    {
+      "candidate_sha256": "cfc2a328094fc8a8626965acb8ebf06066d59ea9725885a566fe3a7ca41a9588",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_resistors_x1p05",
+      "official_verdict": "PASS",
+      "task_id": "tier0-cs-stage-l2-v01"
+    },
+    {
+      "candidate_sha256": "847cd10ca25b71ab7ed32a21f19868ea4c87677b62b4db4da14f6bc6479f6a3e",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_resistors_x1p10",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-cs-stage-l2-v01"
+    },
+    {
+      "candidate_sha256": "679b84c47d352e3f1b761528c9c055ed49afefbdfe82172b9fb89fb4d69bcc95",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_resistors_x1p25",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-cs-stage-l2-v01"
+    },
+    {
+      "candidate_sha256": "827938fad9b3a20a84c53c6b86806bb7ed8c3943ba00606c05fd52f5e93ce063",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_resistors_x0p50",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-cs-stage-l2-v01"
+    },
+    {
+      "candidate_sha256": "8394e8ca79141e4699143d89272965b4cbc13a16b47dda14a148f38fa8898a89",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_resistors_x2p00",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-cs-stage-l2-v01"
+    },
+    {
+      "candidate_sha256": "2d3f68bf24d2dfd9097d0630aa29e1442c7a8dbe5361fd7eb7273e4a419bc3c0",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "r_rd_x0p1",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-cs-stage-l2-v01"
+    },
+    {
+      "candidate_sha256": "e91a89ec96d069ac8da0842a57a29d0a8a96dc840570ee6df5c94f33dae58bcb",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "r_rd_x10p0",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-cs-stage-l2-v01"
+    },
+    {
+      "candidate_sha256": "ecfc3d070b7abe2778297ddb450aac8c58b31adbecd3992e9e0a8148209dbf99",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "w_m1_x0p1",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-cs-stage-l2-v01"
+    },
+    {
+      "candidate_sha256": "524511f2d6204a59c0143b6cd68a924a71a5771046347752ff1ad1513fb71929",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "w_m1_x10p0",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-cs-stage-l2-v01"
+    },
+    {
+      "candidate_sha256": "cf02c9049a65b0f33e81fe2c489495f0dbd84cb267dd7cc718c6fb7f16d13b1c",
+      "defects": [],
+      "family": "qualification_value",
+      "name": "qualification_value_drain_resistor",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-cs-stage-l2-v01"
+    },
+    {
+      "candidate_sha256": "0a4b3d647dced0b64846a43d951bb7f181518ecc78a121da79a2c09b37056adc",
+      "defects": [
+        {
+          "devices": [
+            "M1"
+          ],
+          "kind": "mos_gate_connection",
+          "message": "M1 gate is vss; expected vin for a common-source stage.",
+          "nets": [
+            "vss",
+            "vin"
+          ]
+        }
+      ],
+      "family": "qualification_structural",
+      "name": "qualification_struct_gate_grounded",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-cs-stage-l2-v01"
+    },
+    {
+      "candidate_sha256": "868fca17d39f48f409976631f5c9aef880235d72b2aeb887f51e46b722d1e915",
+      "defects": [],
+      "family": "reference",
+      "name": "reference",
+      "official_verdict": "PASS",
+      "task_id": "tier0-diff-pair-l2-v01"
+    },
+    {
+      "candidate_sha256": "3dd0734bc18f962c90ecc43cd47c448a841b464397a003011cd77630ce943587",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_widths_x0p75",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-diff-pair-l2-v01"
+    },
+    {
+      "candidate_sha256": "da220cf5425f772a65467a8a9eb89c202da251b8aa98c47c2ac3bcbeac65d3ff",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_widths_x0p90",
+      "official_verdict": "PASS",
+      "task_id": "tier0-diff-pair-l2-v01"
+    },
+    {
+      "candidate_sha256": "b6cd47774fee70aeb61ac7758db7e62c15807880bd9b1c9b49645888f346d031",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_widths_x0p95",
+      "official_verdict": "PASS",
+      "task_id": "tier0-diff-pair-l2-v01"
+    },
+    {
+      "candidate_sha256": "2892f95c143384b7d5fcaaab0b06ffc09ece15c7f40104cbc430bbebb460b3fb",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_widths_x1p05",
+      "official_verdict": "PASS",
+      "task_id": "tier0-diff-pair-l2-v01"
+    },
+    {
+      "candidate_sha256": "6a6355d0f5f0da690e030b40acd5a14656d888c8ab168d3999e354a07e3d4152",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_widths_x1p10",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-diff-pair-l2-v01"
+    },
+    {
+      "candidate_sha256": "5f2bb64dbe2d2503f1d5f9edfe14d00b8fc0c2aa6b1960f8733ca9e1bb3a6edc",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_widths_x1p25",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-diff-pair-l2-v01"
+    },
+    {
+      "candidate_sha256": "e87d3ab86385a02f2adfa36c71045c4e71fa4aff8b56274ab328d6007e71c8b6",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_widths_x0p50",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-diff-pair-l2-v01"
+    },
+    {
+      "candidate_sha256": "b061c3a009387c73fefa0d7ef77c5bc61a408404bb99c708a6aed3d700c433de",
+      "defects": [],
+      "family": "registered_numeric_grid",
+      "name": "all_widths_x2p00",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-diff-pair-l2-v01"
+    },
+    {
+      "candidate_sha256": "2ffbcf78b89f825e15f7612c34d27596732cff5a834a92dc92619d4aab3ff8f7",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "w_m5_x0p1",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-diff-pair-l2-v01"
+    },
+    {
+      "candidate_sha256": "d3ecc7fd64386d626dd7fa46d445a60d464a1a726f3f07b165950e17b1efa31c",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "w_m5_x0p5",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-diff-pair-l2-v01"
+    },
+    {
+      "candidate_sha256": "5f810cceaebdf4a1fff203636299e857c020c18be1eb35cceda4cfebb0f1f0d8",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "w_m5_x2p0",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-diff-pair-l2-v01"
+    },
+    {
+      "candidate_sha256": "d8ef9dc327b79ace8dd9b613d357e532ca041c2057aecd2e89438d0111ce958d",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "w_m5_x10p0",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-diff-pair-l2-v01"
+    },
+    {
+      "candidate_sha256": "343028b906125ba7811f0237ef2bd3d3cb72b92358c6e5ecf1950b8cbe248523",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "w_m1_x0p1",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-diff-pair-l2-v01"
+    },
+    {
+      "candidate_sha256": "fcb58a95fc95591b6d6c5613076bc3a66d61fc65d4213f1d5f777498bdf50257",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "w_m1_x0p5",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-diff-pair-l2-v01"
+    },
+    {
+      "candidate_sha256": "63d55d755d482a2ff1f708a071dac3716fa638cc5286ecb4b1c13c338be449e3",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "w_m1_x2p0",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-diff-pair-l2-v01"
+    },
+    {
+      "candidate_sha256": "54f88fd040006eda259a613ad7388424510e3a813c1b37f4501720e43d87fe3c",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "w_m1_x10p0",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-diff-pair-l2-v01"
+    },
+    {
+      "candidate_sha256": "5ec81442e0753b905048b7deca0100afc42710fdb667713583c6aa052528101c",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "w_m2_x0p1",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-diff-pair-l2-v01"
+    },
+    {
+      "candidate_sha256": "55d6fa08fc1d3e9b5f17666e94e9b00d1a70531b41d7fb4ff467ad4ac098e4aa",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "w_m2_x0p5",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-diff-pair-l2-v01"
+    },
+    {
+      "candidate_sha256": "ced1b255ce0d119e31edea6fb5f0fac8d3c2c943ef3b68317b7915c8ec135c04",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "w_m2_x2p0",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-diff-pair-l2-v01"
+    },
+    {
+      "candidate_sha256": "735ca8628145172bab0c5f513964b3016130943909fa176e37c250e24955f7bb",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "w_m2_x10p0",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-diff-pair-l2-v01"
+    },
+    {
+      "candidate_sha256": "a75af6feb84475deb1ee042d2e1a054a52dcb6ca856acfa662a943581947b82e",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "w_m3_x0p1",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-diff-pair-l2-v01"
+    },
+    {
+      "candidate_sha256": "83341b65859c991fc6ecf46143007a4168aa2d562cfba5d04667324e5f2d5f0c",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "w_m3_x0p5",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-diff-pair-l2-v01"
+    },
+    {
+      "candidate_sha256": "727c590f867776524ca71748c7b277b5d796fc91464ed0d26fd8d2aecd40e1fa",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "w_m3_x2p0",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-diff-pair-l2-v01"
+    },
+    {
+      "candidate_sha256": "177b6e1a9d8f1c883bb3b59470aa80ae91ea9049ee76350589c0d8582ad4dcd6",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "w_m3_x10p0",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-diff-pair-l2-v01"
+    },
+    {
+      "candidate_sha256": "07057bbb4529836bb7151621c4c25d08acedcb60cba9d0830ecad656fbcb555b",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "w_m4_x0p1",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-diff-pair-l2-v01"
+    },
+    {
+      "candidate_sha256": "6c40d7ec48506cf53bbfd7da005eca81649b66f1216b7f554609e6d6b43b596b",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "w_m4_x0p5",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-diff-pair-l2-v01"
+    },
+    {
+      "candidate_sha256": "3bae91070c996c4a90d35841935e94d0420050dd2a5d837d1e3bbce90379d6d2",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "w_m4_x2p0",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-diff-pair-l2-v01"
+    },
+    {
+      "candidate_sha256": "b953f4eb19045a098c1189bb1cec6bfc4c7787beae653885378dd414ee53b57f",
+      "defects": [],
+      "family": "registered_single_knob_grid",
+      "name": "w_m4_x10p0",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-diff-pair-l2-v01"
+    },
+    {
+      "candidate_sha256": "8adb76194ffd8c86bf53b92b771210e228ca129eeb89a914a5e08d1dd5caf1da",
+      "defects": [],
+      "family": "qualification_value",
+      "name": "qualification_value_input_pair_width",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-diff-pair-l2-v01"
+    },
+    {
+      "candidate_sha256": "be7a2c56f5219609be3add96cd4ab883abebafb2fa9b822a3fb41b543c3711bf",
+      "defects": [
+        {
+          "devices": [
+            "M4"
+          ],
+          "kind": "active_load_mirror_gate",
+          "message": "PMOS load M4 gate is vdd; expected shared mirror node outn.",
+          "nets": [
+            "vdd",
+            "outn"
+          ]
+        }
+      ],
+      "family": "qualification_structural",
+      "name": "qualification_struct_active_load_gate",
+      "official_verdict": "FAIL",
+      "task_id": "tier0-diff-pair-l2-v01"
+    }
+  ],
+  "schema_version": 1,
+  "task_ids": [
+    "tier0-current-mirror-l2-v01",
+    "tier0-cs-stage-l2-v01",
+    "tier0-diff-pair-l2-v01"
+  ],
+  "tasks": {
+    "tier0-cs-stage-l2-v01": {
+      "official_pass_false_positives": 0,
+      "qualified": true,
+      "registered_structural_controls": 1,
+      "registered_structural_controls_detected": 1,
+      "validation_records": 23
+    },
+    "tier0-current-mirror-l2-v01": {
+      "official_pass_false_positives": 0,
+      "qualified": true,
+      "registered_structural_controls": 1,
+      "registered_structural_controls_detected": 1,
+      "validation_records": 19
+    },
+    "tier0-diff-pair-l2-v01": {
+      "official_pass_false_positives": 0,
+      "qualified": true,
+      "registered_structural_controls": 1,
+      "registered_structural_controls_detected": 1,
+      "validation_records": 31
+    }
+  },
+  "validation_summary": "experiments\\phychip_v1_runs\\full_routing_validation_analog3_20260721_99408\\summary.json",
+  "validation_summary_sha256": "8b5a92991e9776bb083b613b82efe66d8a1f4e40376755e2da9f35a0394f2c7d"
+}
