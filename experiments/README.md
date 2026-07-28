@@ -4,14 +4,6 @@ This directory contains the method implementation and the small number of
 boundary ablations reported in the paper. It does not contain exploratory
 branches, model transcripts, scheduler logs, or scored result directories.
 
-## Why some files are named `exp10_*`
-
-`exp10` was the internal development tag under which the routing pipeline was
-frozen. It does not denote a separate benchmark, task split, or method variant.
-The filenames remain unchanged to preserve imports and the provenance of the
-released implementation. Reviewer-facing commands use `--analogtriage`;
-`--exp10_route` is only a compatibility alias.
-
 ## Native AnalogCoder-Pro path
 
 | File | Role in AnalogTriage |
