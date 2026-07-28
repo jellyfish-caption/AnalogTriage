@@ -55,6 +55,11 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def sha256_normalized_text(path: Path) -> str:
+    text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
 def check_credentials() -> None:
     env_files = [
         path
@@ -150,7 +155,8 @@ def check_code_and_benchmark() -> None:
     qualification_marker = Path(str(qualification) + ".QUALIFIED")
     marker_payload = json.loads(qualification_marker.read_text(encoding="utf-8"))
     require(
-        marker_payload.get("summary_sha256") == sha256(qualification),
+        marker_payload.get("summary_sha256")
+        == sha256_normalized_text(qualification),
         "structural-diagnosis qualification hash mismatch",
     )
 
