@@ -12,7 +12,7 @@ import shutil
 
 import base64
 
-# 自动加载项目根目录下的 .env 文件（隔离 API 密钥，已被 .gitignore 排除）
+# Load an optional .env file from the repository root.
 from dotenv import load_dotenv
 load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
 
@@ -52,14 +52,13 @@ parser.add_argument("--cx_route_payload_all_errors", action="store_true", defaul
 parser.add_argument("--cx_raw_transient_payload", action="store_true", default=False,
                     help="Complex Path-B workflow: replace checker-derived scalar facts with bounded raw transient traces refreshed after each failed retry candidate. Requires --no_vlm and --exp10_route.")
 parser.add_argument("--seed_round0_answer", default=None,
-                    help="exp10 同起点对照:用指定文件(存好的 output.txt/答案)当 round0,跳过 LLM 初次生成 → vanilla/routed 从同一失败候选分叉。默认关。")
+                    help="Use a saved answer as round 0 so both arms start from the same failed candidate.")
 parser.add_argument("--run_tag", default="",
-                    help="给 model_dir 追加后缀以隔离实验产物(如 _p0_seed9_routed),避免覆盖历史数据。默认空=不隔离。")
+                    help="Append a suffix to model_dir to isolate run outputs.")
 parser.add_argument("--use_fixed_checker", action="store_true", default=False,
-                    help="run 的 check_function 对 CurrentMirror 用审计修正版 CurrentMirror_fixed.py。让对照两臂在同一正确 oracle 上终止。默认关=官方。")
+                    help="Use the audited CurrentMirror_fixed.py checker for both comparison arms.")
 parser.add_argument("--function_first", action="store_true", default=False,
-                    help="公平对照(2026-07-10):即使 op-point warning 触发,也仍跑 check_function;过则判成功。"
-                         "修 warning 门假杀功能正确电路的 bug。exp10-T0 的 Tier-0 红利同样喂给 baseline,隔离'路由'的真增量。")
+                    help="Run the official function checker even when an operating-point warning fires.")
 
 args = parser.parse_args()
 if args.cx_structured_fusion and (not args.exp10_route or args.no_vlm):
@@ -754,7 +753,7 @@ from PySpice.Unit import *
         elif line.startswith('X'):
             parts = line.split()
             if len(parts) >= 3:
-                name = parts[0][1:]  # 去掉'X'
+                name = parts[0][1:]  # Strip the X prefix.
                 subckt_name = parts[-1]
                 nodes = parts[1:-1]
                 code.write(f"circuit.subcircuit({subckt_name}())\n")
@@ -979,7 +978,7 @@ def work(task, input, output, task_id, it, background, task_type, flog = None,
     
     completion = None
     if args.seed_round0_answer:
-        # exp10 同起点对照:round0 用固定的失败候选,跳过 LLM 初次生成(不计 token)
+        # Reuse a fixed failed candidate as round 0 without an initial LLM call.
         answer = open(args.seed_round0_answer).read()
     else:
         retry = True
@@ -1208,7 +1207,7 @@ def work(task, input, output, task_id, it, background, task_type, flog = None,
 
                 warning, warning_message = check_netlist(netlist_path, operating_point_path, input, output, task_id, task_type, optimize)
                 func_error = 0
-                # function-first(公平对照): op-point warning 不得挡住真正过 function checker 的电路。
+                # An operating-point warning cannot override an official checker PASS.
                 if warning == 0 or args.function_first:
                     func_error, func_error_message = check_function(task_id, code_path, task_type)
                     func_error_message = func_error_message.replace("Unsupported Ngspice version 38", "")
@@ -1237,8 +1236,7 @@ def work(task, input, output, task_id, it, background, task_type, flog = None,
                         route_marker_path = "{}/p{}/{}/exp10_route_{}".format(model_dir, task_id, it, code_id)
                         exp10_route.write_route_marker(route_marker_path, route_decision)
                         if route_decision.label in ("A", "already_correct") and route_decision.sol is not None:
-                            # A = 求解器找到过 oracle 的参数;already_correct = Tier-0 发现
-                            # 原始参数本来就过 oracle(warning 门假杀) → 原样放行。
+                            # A commits oracle-validated solver values. A0 preserves an already-correct candidate.
                             solved_code_path = code_path.rsplit(".", 1)[0] + "_success.py"
                             solved_netlist_path = code_path.rsplit(".", 1)[0] + "_exp10_pathA.sp"
                             exp10_route.write_path_a_success(netlist_path, route_decision.sol, solved_code_path, solved_netlist_path)
@@ -1288,8 +1286,8 @@ def work(task, input, output, task_id, it, background, task_type, flog = None,
 
                     break
 
-                # exp10 complex routing (2026-07-11): 与 basic 同一机制——求解器在功能裕度上
-                # 搜值(Path-A,oracle 复核后直接落地),搜不到给裕度测量+redirect(B)。
+                # Complex routing searches checker-aligned margins, commits replayed Path A
+                # values, and returns measured evidence for Path B.
                 route_decision_cx = None
                 _inst_dir = "{}/p{}/{}".format(model_dir, task_id, it)
                 _cx_prior_b_route = False
@@ -1310,8 +1308,7 @@ def work(task, input, output, task_id, it, background, task_type, flog = None,
                 if args.exp10_route and (execution_error == 1 or simulation_error == 1):
                     try:
                         from experiments import exp10_route_complex
-                        # 成本控制(EXP10_CX_ROUTE_ONCE): 每实例只跑一次 DE 路由;
-                        # 路由消息已在对话历史中,后续 retry 仍可见。
+                        # EXP10_CX_ROUTE_ONCE limits each instance to one DE routing call.
                         if os.getenv("EXP10_CX_ROUTE_ONCE") and any(
                                 fn.startswith("exp10_routec_") for fn in os.listdir(_inst_dir)):
                             raise RuntimeError("_cx_route_once_skip")
@@ -1551,7 +1548,7 @@ def work(task, input, output, task_id, it, background, task_type, flog = None,
                     execution_error_info += "\n\n{}:\n".format(_vlm_label) + answer_vlm
                 
                 new_prompt += "\n" + prompt_exe_error.replace("[ERROR]", execution_error_info)
-                # complex 路由 B:附上求解器判决 + 裕度测量(basic 任务不会设置该变量,locals 保护)
+                # Complex Path B appends the solver verdict and margin measurements.
                 _rdcx = locals().get("route_decision_cx")
                 if _rdcx is not None and getattr(_rdcx, "prompt", None):
                     new_prompt += "\n" + _rdcx.prompt + "\n"

@@ -1,17 +1,5 @@
-"""exp10 求解器 / prevalence 分流器(op-point 版,raw ngspice 在环)。
-
-给失败电路的 netlist(.sp):冻拓扑、抽可调参数(R 值 / MOSFET W / 偏置源 V),
-差分进化搜"所有管同时在正确区(饱和)"的解。
-  - 找到(penalty≈0) → A(参数瓶颈,结构可救,模型没找到值)。
-  - 搜不到 → B(在[界,预算]内无可行解 → 结构性,需改拓扑/加元件)。
-
-忠实原则:除 R/W/V 三类可调量外,所有行(I 源、C、.model、bulk 连接…)逐字保留 → Tier-1 不失真。
-NMOS/PMOS 按 .model 类型 + vto 分别判区。
-注意:op-point 代理判据;真 A 须另过 Tier-2(check_function)。
-"""
+"""Operating-point search and prevalence routing with raw ngspice replay."""
 import os, re, sys, subprocess, tempfile
-# 注意:numpy/scipy 仅 solve() 需要,延迟到函数内导入,
-# 好让 parse_sp 等纯解析函数(如 exp10_structural_diag)在无 scipy 环境也能用。
 
 def _res_val(tok):
     m = re.match(r"([\d.eE+-]+)(meg|k|m|g|t)?", tok.lower())
@@ -19,7 +7,7 @@ def _res_val(tok):
     return float(m.group(1))*mult.get(m.group(2),1.0) if m else 1e3
 
 def parse_sp(path):
-    raw_text = open(path).read()   # H3: 保留原文,供 run_raw 重建忠实 deck(AC/器件内部量)
+    raw_text = open(path).read()
     models, mos, res, vsrc, verbatim = {}, [], [], {}, []
     vdd = 5.0
     for raw in raw_text.splitlines(True):
@@ -43,7 +31,7 @@ def parse_sp(path):
             vsrc[t[0]] = {"np": t[1], "nm": t[2], "val": v}
             if t[0].lower() == "vdd": vdd = v
         else:
-            verbatim.append(l)   # I 源 / C / 其它 → 逐字保留
+            verbatim.append(l)
     return {"models": models, "mos": mos, "res": res, "vsrc": vsrc, "verbatim": verbatim, "vdd": vdd,
             "raw_text": raw_text}
 
@@ -79,8 +67,7 @@ def run_op(ckt, params):
         os.unlink(p)
 
 def run_raw(netlist_text, timeout=20):
-    """通用原语: 跑一个完整 ngspice deck(batch),返回 stdout 文本;失败返回 None。
-    供生成探针自行构造任意分析(ac/tran/dc)用——测量 API 由此覆盖 oracle 的全部分析类型。"""
+    """Run a complete ngspice deck and return its stdout."""
     import subprocess, tempfile, os as _os
     with tempfile.NamedTemporaryFile("w", suffix=".sp", delete=False) as f:
         f.write(netlist_text); p = f.name
@@ -94,7 +81,7 @@ def run_raw(netlist_text, timeout=20):
 
 
 def region_penalty(ckt, volt):
-    """每管离饱和多远(>=0;0=饱和)。NMOS/PMOS 分别判。"""
+    """Return the aggregate distance from MOS saturation."""
     if not volt: return 1e6
     pen = 0.0
     for m in ckt["mos"]:
@@ -106,7 +93,7 @@ def region_penalty(ckt, volt):
         vth = mt["vth"]
         if mt["type"] == "nmos":
             vgs, vds = vg - vs, vd - vs
-        else:  # pmos: 反号
+        else:
             vgs, vds = vs - vg, vs - vd
         ov = vgs - vth
         if ov <= 0:                 # cutoff
@@ -126,7 +113,7 @@ class _RegionObjective:
 
     def decode(self, x):
         d = {self.names[i]: (10 ** x[i] if self.islog[i] else x[i]) for i in range(len(x))}
-        if "V:_CM" in d:                       # 共模电压同时灌给所有 tie 输入
+        if "V:_CM" in d:
             for n in self.tie:
                 d["V:" + n] = d["V:_CM"]
         return d
@@ -136,8 +123,7 @@ class _RegionObjective:
 
 
 def device_regions(ckt, volt):
-    """每个 MOS 在给定 op-point 下的工作区 + 电学量。用于 B 判定后定位"哪个管卡住"。
-    region ∈ {sat, triode, cutoff, node-missing}。"""
+    """Return each MOS operating region and electrical measurements."""
     out = []
     for m in ckt["mos"]:
         mt = ckt["models"].get(m["model"], {"type": "nmos", "vth": 0.5})
@@ -163,7 +149,7 @@ def solve(sp_path, budget=400, seed=0, workers=1):
     from scipy.optimize import differential_evolution
     ckt = parse_sp(sp_path)
     vs = {n.lower(): n for n in ckt["vsrc"]}
-    # opamp 输入须共模:Vinp/Vinn 绑成一个 knob,别让 solver 造假差分
+    # Tie op-amp inputs to one common-mode search variable.
     tie = [vs[n] for n in ("vinp", "vinn", "vin") if n in vs and n != "vdd"]
     free_v = [n for n in ckt["vsrc"] if n.lower() != "vdd" and n not in tie]
     knobs = ([("R:"+r["name"], 1e2, 1e7, True) for r in ckt["res"]] +
@@ -175,9 +161,7 @@ def solve(sp_path, budget=400, seed=0, workers=1):
     bounds = [(np.log10(k[1]), np.log10(k[2])) if k[3] else (k[1], k[2]) for k in knobs]
     islog = [k[3] for k in knobs]
     obj = _RegionObjective(ckt, names, islog, tie)
-    # workers!=1 需要 updating='deferred'(每代评估完再更新);单 op-point ~169ms,
-    # 并行到多核可把一次 A/B 判定从 ~21s 降到几秒。deferred 会略改收敛路径,
-    # 但 A/B 判据(penalty 阈值 1e-3)对此鲁棒(已在 8 真失败 + A 例上核对标签不翻)。
+    # SciPy requires deferred updates when differential_evolution uses workers.
     updating = "deferred" if workers != 1 else "immediate"
     res = differential_evolution(obj, bounds, maxiter=max(5, budget//(len(bounds)*5+1)),
                                  popsize=14, seed=seed, tol=1e-7, polish=False, init="sobol",
@@ -191,7 +175,7 @@ if __name__ == "__main__":
     ckt = parse_sp(sp)
     tcount = {t: sum(1 for m in ckt["mos"] if ckt["models"].get(m["model"],{}).get("type")==t) for t in ("nmos","pmos")}
     print(f"# {sp}")
-    print(f"# 器件 {len(ckt['mos'])} (NMOS {tcount['nmos']}/PMOS {tcount['pmos']})  R {len(ckt['res'])}  V {list(ckt['vsrc'])}  其它行 {len(ckt['verbatim'])}")
+    print(f"# devices {len(ckt['mos'])} (NMOS {tcount['nmos']}/PMOS {tcount['pmos']})  R {len(ckt['res'])}  V {list(ckt['vsrc'])}  other lines {len(ckt['verbatim'])}")
     v0 = run_op(ckt, {})
-    print(f"# 原始 penalty = {region_penalty(ckt, v0):.3f}  节点: " +
+    print(f"# initial penalty = {region_penalty(ckt, v0):.3f}  nodes: " +
           ", ".join(f"{k}={x:.2f}" for k,x in (v0 or {}).items() if k not in ('0','gnd') and '#' not in k))

@@ -12,7 +12,7 @@ import sys
 try:
     from experiments import exp10_solve as S
 except ModuleNotFoundError:
-    # 允许直接执行：python experiments/exp10_prevalence.py ...
+    # Support direct execution from the experiments directory.
     import exp10_solve as S
 
 TASK_TO_CHECKER = {
@@ -58,10 +58,7 @@ UNIT_MULT = {
 
 def _to_float(token):
     s = token.strip().lower()
-    # exp10 prevalence fix (2026-06-30):
-    # Tier-2 重建时需要兼容 SPICE 字面量里的物理量后缀,例如 100uA / 5V / 10kOhm。
-    # 之前只处理了 Ohm 和少量 V,会把 100uA 留成 "100ua" 进而触发 ValueError。
-    # 这里统一先剥掉物理量后缀,只保留数量级前缀,避免把 p17 的有效样本误记为 err:ValueError。
+    # Strip physical-unit suffixes while preserving SPICE magnitude prefixes.
     s = s.replace("ohm", "")
     s = re.sub(r"^([+-]?[\d.]+(?:e[+-]?\d+)?)(meg|[tgkmunpf]?)(a|v|f|h)$", r"\1\2", s)
 
@@ -92,12 +89,9 @@ def _model_to_py(line):
     kwargs = []
     for key, val in re.findall(r"([a-zA-Z_][a-zA-Z0-9_]*)\s*=\s*([+-]?[\d.]+(?:e[+-]?\d+)?)", inside):
         k = key.lower()
-        # 保留字修复(2026-07-10): SPICE 参数名撞 Python 关键字(如 lambda=0.02)会让生成代码
-        # SyntaxError → tier2 异常 → 误判 False。PySpice 约定用尾下划线(lambda_)。
         import keyword
         if keyword.iskeyword(k):
             k = k + "_"
-        # level 在 PySpice 中可作为数值参数；其余也直接传递
         kwargs.append(f"{k}={val}")
 
     if kwargs:
@@ -234,15 +228,14 @@ def tier2(ckt, sol, task_id, case_tag="case"):
             timeout=90,
             env=os.environ.copy(),
         )
-        # 判决口径(2026-07-13): 三态,别把崩溃洗成功能失败。
-        # rc==0 真通过; rc==2 checker 主动判失败(sys.exit(2)); 其余(rc==1 崩溃/异常)= 未裁决。
+        # Preserve PASS, FAIL, and checker-crash as distinct outcomes.
         if r.returncode == 0:
             return True
         if r.returncode == 2:
             return False
         return None
     except Exception:
-        return None  # 超时/崩溃 = oracle 未裁决,绝不等同功能失败
+        return None
     finally:
         if (not keep) and os.path.exists(p):
             os.remove(p)
@@ -255,32 +248,21 @@ def classify(sp):
         return "noparse", None, task_id
     case_tag = os.path.splitext(os.path.basename(sp))[0]
 
-    # Tier-0 (oracle-first, 2026-07-10): 判决只归真 oracle。先用【原始参数】直接过真 checker。
-    # 动机: run.py 的 warning 门(op-point 启发式)会假杀功能正确的电路(I4 个例;
-    # global p17 量化 ~25-35% 的 live 失败其实功能已对),对这类电路任何"改结构"建议
-    # 都是破坏性的。命中即短路成功,且省掉整个 DE 搜索。
+    # Replay the original candidate before numerical search.
     has_checker = _checker_name_for_task(task_id) is not None
 
     t0 = tier2(ckt, {}, task_id, case_tag=case_tag + "_t0")
     if t0 is True:
         return "already_correct", {}, task_id
-    # t0 False(真失败) / None(崩溃或无checker) → 继续求解
-
     _, _, sol, pen = S.solve(sp, budget=400, seed=0,
                              workers=int(os.getenv("EXP10_SOLVE_WORKERS", "-1")))
 
-    # oracle 判决 best-effort 参数(不设 penalty 门):全饱和只是搜索梯度,不是成功判据——
-    # 存在"不全饱和但功能通过"的电路(本次 p17 假杀 4 例即证),penalty>=1e-3 直接判 B
-    # 会把它们误判成结构失败。
+    # The official checker, rather than the saturation proxy, decides success.
     t2 = tier2(ckt, sol, task_id, case_tag=case_tag)
     if t2 is True:
         return "A", sol, task_id
     if t2 is False:
         return ("A_proxy_only" if pen < 1e-3 else "B"), sol, task_id
-    # t2 is None: oracle 未给判决。区分"无 checker"与"崩溃"(判决口径 bug 根源)。
     if not has_checker:
-        # 该任务无对应 checker → 退回 op-point 代理口径(旧判据)
         return ("A_tier2_na" if pen < 1e-3 else "B"), sol, task_id
-    # 有 checker 却崩溃(rc=1/超时): 绝不伪造功能失败判决。单独标注 oracle_crash,
-    # 上游(exp10_route)对未知 label 不产 retry 提示 → 回落 baseline,不做破坏性改结构。
     return "oracle_crash", sol, task_id

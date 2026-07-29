@@ -87,18 +87,15 @@ low_gain_mask = gain_db < (min_gain + min_notch_depth/2)
 high_gain_points = gain_db[~low_gain_mask]
 avg_passband_gain = np.mean(high_gain_points) if len(high_gain_points) > 0 else 0
 
-# 计算阻带深度
 notch_depth = avg_passband_gain - min_gain
 
 print(f"Average passband gain: {avg_passband_gain:.2f} dB")
 print(f"Calculated notch depth: {notch_depth:.2f} dB")
 
-# 检查左右两侧是否都有较高增益区域
 left_side = gain_db[:min_gain_idx]
 right_side = gain_db[min_gain_idx+1:]
 
-# 如果任一侧过短，可能是边界阻带问题
-min_side_length = max(5, len(gain_db) * 0.05)  # 至少5个点或5%的频率范围
+min_side_length = max(5, len(gain_db) * 0.05)
 
 if len(left_side) < min_side_length or len(right_side) < min_side_length:
     print("WARNING: Notch is very close to frequency range boundary.")

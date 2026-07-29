@@ -139,7 +139,7 @@ plt.tight_layout()
 plt.savefig('[FIGURE_PATH].png', dpi=300)
 
 def analyze_last_section(vout, time, fraction=0.5):
-    """分析最后fraction比例的数据"""
+    """Return the final fraction of the waveform and timestamps."""
     start_idx = int(len(time) * (1 - fraction))
     return vout[start_idx:], time[start_idx:]
 

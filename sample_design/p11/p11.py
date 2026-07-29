@@ -69,48 +69,40 @@ plt.legend()
 plt.tight_layout()
 plt.savefig('gpt-4.1/p43/8/p43_8_0_figure.png')
 
-# 基本高通滤波器验证 - 包括单调性检查
-# 1. 检查高频增益
-high_freq_gain = gain_db[-1]  # 最高频率的增益
+high_freq_gain = gain_db[-1]
 print(f"Gain at highest frequency ({frequencies[-1]:.2f} Hz): {high_freq_gain:.2f} dB")
 
-# 2. 检查低频衰减
-low_freq_gain = gain_db[0]  # 最低频率的增益
+low_freq_gain = gain_db[0]
 print(f"Gain at lowest frequency ({frequencies[0]:.2f} Hz): {low_freq_gain:.2f} dB")
 low_freq_attenuation = high_freq_gain - low_freq_gain
 print(f"Low frequency attenuation: {low_freq_attenuation:.2f} dB")
 
-# 3. 找出近似-3dB点
 idx_3db = np.argmin(np.abs(gain_db - (high_freq_gain-3)))
 cutoff_freq = frequencies[idx_3db]
 print(f"Approximate -3dB cutoff frequency: {cutoff_freq:.2f} Hz")
 
-# 4. 检查单调性
-# 使用平滑技术减少测量噪声的影响
-window_size = min(11, len(gain_db) // 20)  # 使用窗口平滑
-if window_size % 2 == 0:  # 确保窗口大小为奇数
+window_size = min(11, len(gain_db) // 20)
+if window_size % 2 == 0:
     window_size += 1
     
-if window_size > 2:  # 如果有足够的点进行平滑
+if window_size > 2:
     from scipy.signal import savgol_filter
-    smoothed_gain = savgol_filter(gain_db, window_size, 1)  # 使用1阶多项式平滑
+    smoothed_gain = savgol_filter(gain_db, window_size, 1)
 else:
     smoothed_gain = gain_db
     
-# 计算平滑后增益的差分 - 注意高通滤波器应该是随频率增加而增加
 diff_gain = np.diff(smoothed_gain)
-non_monotonic_points = np.sum(diff_gain < -0.5)  # 允许0.5dB的微小减小
+non_monotonic_points = np.sum(diff_gain < -0.5)
 
 if non_monotonic_points > 0:
     monotonic_percentage = 100 * (1 - non_monotonic_points / len(diff_gain))
     print(f"Warning: Gain is not strictly monotonically increasing.")
     print(f"Monotonicity: {monotonic_percentage:.1f}% of frequency points")
-    if monotonic_percentage < 90:  # 如果非单调点超过10%
+    if monotonic_percentage < 90:
         print("This may not be a well-behaved high-pass filter.")
 else:
     print("Filter response is monotonically increasing with frequency, as expected.")
 
-# 5. 判断是否符合高通特性
 if low_freq_attenuation > 2 and (non_monotonic_points == 0 or monotonic_percentage >= 90):
     print("The circuit exhibits proper high-pass filter characteristics.")
     sys.exit(0)

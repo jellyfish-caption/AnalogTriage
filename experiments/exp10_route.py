@@ -266,8 +266,7 @@ def _family_probe_report(netlist_path: str, task_id: int | None) -> str | None:
 
 
 def _gen_probe_report(netlist_path: str) -> str | None:
-    """EXP10_PROBE_IMPL=gen: 用 LLM 生成并冻结的探针(agreement 验证过)产报告。
-    与手写版的差别 = 少机制解读句(只有测量值 vs 阈值)——正是要对照的语义层。"""
+    """Run a frozen generated probe after its checker-agreement validation."""
     try:
         import importlib.util
         path = "experiments/generated_probes/mirror_probe_gen.py"
@@ -319,7 +318,7 @@ def _mirror_probe_report(netlist_path: str) -> str | None:
         )
         if rep:
             return rep
-        # 生成探针不可用时回退手写(并继续走下面原路)
+        # Fall back to the handwritten probe.
     try:
         from experiments.exp10_mirror_probe import probe, LOADS
         r = probe(netlist_path)
@@ -350,7 +349,6 @@ def _mirror_probe_report(netlist_path: str) -> str | None:
 
 
 def _path_b_probeonly_prompt(report: str) -> str:
-    # B 层载荷=仅功能测量;redirect 框架与其它臂逐字一致。
     return (
         "exp10 routing result: a numerical parameter search found NO viable device values for the "
         "current topology -- this is a structural failure, not a value problem. Functional "
@@ -382,9 +380,6 @@ def classify_failure(netlist_path: str) -> RouteDecision:
     prompt = None
     report = None
     if label == "A_proxy_only":
-        # EXP10_ROUTE_APROXY_MODE=probe (L10e): A_proxy 是"可偏置但功能错"——连通/op-point 在此
-        # 结构性失声(最后一公里静默区)。探针给功能级测量+一句事实解读(raw,无 reasoning)。
-        # =planner (L10f→): 在探针测量之上加 LLM 因果推理(CAUSE/EDIT/PREDICTION),失败回退 probe。
         apx_mode = os.getenv("EXP10_ROUTE_APROXY_MODE")
         if apx_mode in ("probe", "planner"):
             report = (
@@ -416,11 +411,8 @@ def classify_failure(netlist_path: str) -> RouteDecision:
             if opamp_probe_mode == "gen_only":
                 return RouteDecision(label=label, task_id=task_id, sol=sol, prompt=None, diagnosis=None)
 
-        # EXP10_ROUTE_B_MODE: "bias"(默认,求解器 op-point 定位卡住的管,L5) 或
-        # "connectivity"(旧的连通性诊断,L2c)。
         mode = os.getenv("EXP10_ROUTE_B_MODE", "bias")
         if mode == "probe_only":
-            # 消息内容分解臂(iii): redirect 框架恒定,载荷只有功能测量(无 op-point 定位)。
             probe_rep = (
                 _family_probe_report(netlist_path, task_id)
                 if os.getenv("EXP10_PROBE_IMPL") == "gen"
@@ -433,7 +425,6 @@ def classify_failure(netlist_path: str) -> RouteDecision:
             report = probe_rep
             prompt = _path_b_probeonly_prompt(probe_rep) if probe_rep else PATH_B_HARD_GENERIC
         elif mode == "planner":
-            # B 层 planner:把 Path-B 的精确 op-point 定位(+探针测量)喂独立推理调用。
             biasrep = _bias_report(netlist_path, sol)
             probe_rep = (
                 _family_probe_report(netlist_path, task_id)
@@ -464,7 +455,6 @@ def classify_failure(netlist_path: str) -> RouteDecision:
         elif mode == "bias":
             biasrep = _bias_report(netlist_path, sol)
             report = biasrep
-            # 终版(缺漏1): B 层同时带功能测量——器件级原因(op-point)+功能级后果(探针)。
             probe_rep = (
                 _family_probe_report(netlist_path, task_id)
                 if os.getenv("EXP10_PROBE_IMPL") == "gen"

@@ -86,7 +86,6 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FormatStrFormatter
 
-# 设置图形样式
 plt.rcParams.update({
     'font.size': 12,
     'axes.titlesize': 16,

@@ -49,7 +49,7 @@ vout_rising = vout[rising_indices]
 vin_falling = vin[falling_indices]
 vout_falling = vout[falling_indices]
 
-# === EXP10 margin instrumentation (与 checker 完全相同的过阈/插值表达式,始终打印) ===
+# EXP10 margin instrumentation using the official threshold expressions.
 _threshold = 2.5
 _swing = float(np.max(vout) - np.min(vout))
 _rc = np.where(np.diff(vout_rising > _threshold) > 0)[0]

@@ -1,13 +1,6 @@
-"""exp10 complex-task 版:把 transient checker 换成平滑功能裕度,给 DE 梯度可循。
-
-振荡器裕度 = last-50% Vout 的幅值(max-min)。持续振荡→大;衰减/贴 rail→小。
-用法(验证):python experiments/exp10_complex.py
-"""
+"""Checker-aligned smooth objectives for complex-task numerical search."""
 import json, os, re, sys, subprocess, tempfile, time
 
-# 用忠实的 margin checker(problem_check/Oscillator_margin.py = Oscillator.py + 打印 amplitude/peaks,
-# IC/节点/幅值计算完全复用官方 checker,避免自己重实现踩坑)。
-# 生成方式见 EXPERIMENT_LOG;若缺失可由 Oscillator.py 注入 EXP10_MARGIN 打印重建。
 _MARGIN_TB = None
 
 def _margin_tb():
@@ -18,8 +11,7 @@ def _margin_tb():
     return _MARGIN_TB
 
 def osc_margin(circuit_src, rundir):
-    """返回 (amp, peaks, pv, exit_pass) —— 忠实 checker 的三个判据量 + 真判决。
-    pv=-1 表示峰数不足(周期性无定义)。"""
+    """Return the official oscillator measurements and exit verdict."""
     code = "import math\n" + circuit_src + "\n" + _margin_tb()
     p = os.path.join(rundir, "_margin_trial.py")
     with open(p, "w") as f:
@@ -39,7 +31,7 @@ def osc_margin(circuit_src, rundir):
 
 
 def real_checker_pass(circuit_src, rundir):
-    """真 Oscillator.py exit code。"""
+    """Return the official Oscillator.py exit verdict."""
     tb = open("problem_check/Oscillator.py").read().replace("[FIGURE_PATH]", "_ck_fig").replace("[BIAS_VOLTAGE]", "2.5")
     code = "import math\n" + circuit_src + "\n" + tb
     p = os.path.join(rundir, "_ck_trial.py")
@@ -60,16 +52,15 @@ import numpy as np
 _RPAT = re.compile(r"(circuit\.R\(\s*['\"]([^'\"]+)['\"]\s*,[^,]+,[^,]+,\s*)([^)]+)(\))")
 
 def _osc_penalty(amp, peaks, pv):
-    """对齐真 checker 全判据的合成惩罚,=0 当且仅当 peaks>2 且 amp>5µV 且 pv<0.2(即通过)。
-    幅值不足→log 梯度长大;峰数不足→推峰;有周期性后→压 period_variation。"""
-    p = max(0.0, np.log10(5e-6) - np.log10(max(amp, 1e-15)))   # 幅值裕度
-    p += 1.0 * max(0.0, 3 - peaks)                              # 需要 >2 峰
+    """Return zero exactly when all official oscillator criteria pass."""
+    p = max(0.0, np.log10(5e-6) - np.log10(max(amp, 1e-15)))
+    p += 1.0 * max(0.0, 3 - peaks)
     if peaks > 2 and pv >= 0:
-        p += 3.0 * max(0.0, pv - 0.2)                           # 周期性
+        p += 3.0 * max(0.0, pv - 0.2)
     return p
 
 def apply_r_values(code_src, vals):
-    """把 solve_* 解出的电阻值回填进 PySpice 代码(名字不在 vals 里的保持原样)。"""
+    """Apply solved resistor values to PySpice source code."""
     def rep(m):
         name = m.group(2)
         if name in vals:
@@ -79,7 +70,7 @@ def apply_r_values(code_src, vals):
 
 
 def solve_osc(code_src, rundir, budget_evals=150, seed=0):
-    """DE 对电路里所有电阻搜(log 100Ω~10MΩ),目标=对齐 checker 全判据的合成惩罚(幅值+峰数+周期性)。"""
+    """Search resistor values against the checker-aligned oscillator objective."""
     from scipy.optimize import differential_evolution
     names = [m.group(2) for m in _RPAT.finditer(code_src)]
     if not names:
@@ -99,9 +90,7 @@ def solve_osc(code_src, rundir, budget_evals=150, seed=0):
 
 
 # ============================================================================
-# Schmitt 触发器 complex 版:功能 = 滞回(双边过阈 + 滞回宽度>0.01V + 摆幅≥2.5V)。
-# margin checker = problem_check/Schmitt_margin.py(= Schmitt.py + Agg + 注入 EXP10_SCHMITT 打印,
-# 完整复用官方 testbench 的正弦扫描/稳定电容/过阈插值,避免自己重实现)。
+# Schmitt-trigger objective using the official testbench measurements.
 # ============================================================================
 _SCHMITT_TB = None
 
@@ -112,8 +101,7 @@ def _schmitt_tb():
     return _SCHMITT_TB
 
 def schmitt_margin(circuit_src, rundir):
-    """返回 (swing, hyst, rise, fall, exit_pass) —— 忠实 checker 的量 + 真判决。
-    hyst=-1 表示双边未都过阈(滞回无定义)。exit_pass = 真 Schmitt.py 退出码(margin 版保留了完整判定)。"""
+    """Return the official Schmitt-trigger measurements and exit verdict."""
     code = "import math\n" + circuit_src + "\n" + _schmitt_tb()
     p = os.path.join(rundir, "_schmitt_trial.py")
     with open(p, "w") as f:
@@ -133,19 +121,18 @@ def schmitt_margin(circuit_src, rundir):
             os.remove(p)
 
 def _schmitt_penalty(swing, hyst, rise, fall):
-    """对齐真 checker 全判据的合成惩罚,=0 当且仅当双边都过阈 + 滞回>0.01V + 摆幅≥2.5V(即通过)。
-    摆幅不足→线性长大;缺一边过阈→+1 推该边;有滞回后→压到 0.01V 阈值以上。"""
-    p = max(0.0, 2.5 - swing) / 2.5              # 摆幅裕度(需 ≥2.5V)
+    """Return zero exactly when all official Schmitt-trigger criteria pass."""
+    p = max(0.0, 2.5 - swing) / 2.5
     if not rise:
-        p += 1.0                                  # 上升沿需过阈
+        p += 1.0
     if not fall:
-        p += 1.0                                  # 下降沿需过阈
+        p += 1.0
     if rise and fall and hyst >= 0:
-        p += 10.0 * max(0.0, 0.01 - hyst)         # 滞回宽度(松阈 0.01V)
+        p += 10.0 * max(0.0, 0.01 - hyst)
     return p
 
 def solve_schmitt(code_src, rundir, budget_evals=100, seed=0):
-    """DE 对电路里所有电阻搜(log 100Ω~10MΩ),目标=对齐 checker 全判据(摆幅+双边过阈+滞回)。"""
+    """Search resistor values against the checker-aligned Schmitt objective."""
     from scipy.optimize import differential_evolution
     names = [m.group(2) for m in _RPAT.finditer(code_src)]
     if not names:
@@ -392,16 +379,15 @@ def exact_de_search(
 
 
 if __name__ == "__main__":
-    # 验证:干净 p22 候选(rfb_390k),扫 Rfb,看裕度是否单调且在真阈值处与 checker 判决一致
     ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     rundir = os.path.join(ROOT, "experiments", "exp4_verify_out")
     base = open(os.path.join(rundir, "rfb_390k.py")).read()
     cut = "simulator = circuit.simulator()"
     circ = base.split(cut)[0] + cut + "\n"
-    print("Rfb(k) | 平滑裕度(幅值) | 真checker")
+    print("Rfb(k) | smooth amplitude margin | official checker")
     print("-" * 45)
     for rfb in [390, 560, 680, 760, 900, 1200]:
         src = circ.replace("390@u_kΩ", f"{rfb}@u_kΩ")
         amp = osc_margin(src, rundir)
         ok = real_checker_pass(src, rundir)
-        print(f"{rfb:>5}k | {amp:>13.6e} | {'✅起振' if ok else '❌'}")
+        print(f"{rfb:>5}k | {amp:>13.6e} | {'PASS' if ok else 'FAIL'}")
