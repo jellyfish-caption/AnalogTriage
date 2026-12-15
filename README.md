@@ -60,3 +60,17 @@ tag, not an additional experiment. The mapping is documented in
 
 This review snapshot does not grant a redistribution license. A public release
 license will be selected separately from the double-blind submission.
+
+
+## Citation
+
+The [extended paper (with technical appendix)](AnalogTriage.pdf) is available here. If you use AnalogTriage, please cite:
+
+```bibtex
+@inproceedings{li2027analogtriage,
+  title     = {AnalogTriage: Repair-Routing Orchestration for Analog Circuit Generation with LLM Agents},
+  author    = {Li, Yundeng and Zhao, Yuxin and Zhang, Zhiqin and Lin, Zhuoyi and Cao, Zhiguang},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}
+```
